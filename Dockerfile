@@ -11,6 +11,8 @@ RUN bun run build-ts
 
 # Only the runtime dependencies and the compiled code: a smaller image exports and starts faster
 FROM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+# Pull bookworm-security fixes the base image doesn't ship yet (libpam CVE-2025-6020, libzstd1)
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 WORKDIR /app
 COPY package.json bun.lock ./
 # Nothing runs npm at runtime (CMD is plain node), so drop the bundled npm and its CVEs
