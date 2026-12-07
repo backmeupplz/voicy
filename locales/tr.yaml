@@ -1,0 +1,88 @@
+files_false: "\U0001F4C1 Voicy bu sohbetteki ses dosyalarını yok sayacak."
+files_true: "\U0001F4C1 Voicy bu sohbetteki desteklenen ses dosyalarını metne dönüştürecek."
+help: |
+  😎 *Voicy* sesli iletileri ve ses dosyalarını (.ogg, .flac, .wav, .mp3) metne dönüştürür.
+
+  Özel sohbette bir sesli ileti gönderin veya Voicy'yi bir gruba ekleyin. Gruplarda Voicy ya her sesli iletiyi metne dönüştürür ya da biri bir iletiye /transcribe ile yanıt verene kadar bekler.
+
+  /start — Voicy başlat
+  /help — Bu iletiyi göster
+  /id — Sohbet ve kullanıcı kimliklerini göster
+  /language — Bot arayüz dilini değiştir
+  /donate — Bu sohbet için ses metne dönüştürmeyi etkinleştir
+  /files — Ses dosyalarını aç/kapat
+  /silent — Ek durum mesajlarını aç/kapat
+  /lock — Komutları grup yöneticileriyle sınırla
+  /transcribe\_all — Bu gruptaki her sesli mesajı metne dönüştür
+  /transcribe — Yanıtladığınız sesli veya ses dosyası mesajını metne dönüştür
+  /privacy — Gizlilik politikasını aç
+  /promos — Bu grupta diğer botlarımız için düğmeleri aç veya kapat
+
+  Voicy artık iletileri metne dönüştürmek için worker'lar kullanıyor. Voicy açık kaynaktır: https://github.com/backmeupplz/voicy.
+error_group: "😅 Bu komut yalnızca grup sohbetlerinde çalışır."
+privacy_promos: "Gruplarda Voicy, bir metin dökümünün altına aynı geliştiriciye ait başka bir botu işaret eden bir düğme ekleyebilir; bu düğme, dökümdeki kelimelerin o botun konusuyla (örneğin bir video indirme) eşleştirilmesiyle seçilir. Metin yalnızca bellekte eşleştirilir ve bunun için asla saklanmaz veya günlüğe kaydedilmez; bu en fazla grup başına haftada bir kez olur. Grup yöneticileri bunu /promos off ile kapatabilir."
+promos_status_on: "📣 Voicy bu grupta, döküm o botun konusuyla ilgili olduğunda, haftada en fazla bir kez aynı geliştiriciye ait başka bir bot için bir düğme ekleyebilir. Grup yöneticileri bunu /promos off ile kapatabilir."
+promos_status_off: "🔕 Bu grupta diğer botlar için düğmeler kapalı. Grup yöneticileri /promos on ile yeniden açabilir."
+promos_off: "🔕 Tamam: Voicy bu grupta diğer botlar için düğme eklemeyecek."
+promos_on: "📣 Tamam: Voicy bu grupta, bir dökümün altına aynı geliştiriciye ait başka bir bot için haftada en fazla bir kez yeniden düğme ekleyebilir."
+promos_admins_only: "👮 Bunu yalnızca grup yöneticileri değiştirebilir."
+promos_error: "😥 Voicy bunu kaydedemedi. Lütfen daha sonra tekrar deneyin."
+lock_true: "\U0001F511 Voicy artık komutları yalnızca grup yöneticilerinden kabul edecek."
+lock_false: "\U0001F511 Voicy artık komutları bu sohbetteki herkesten kabul edecek."
+silent_true: "\U0001F636 Sessiz mod açık. Voicy yalnızca nihai metni gönderecek."
+silent_false: "\U0001F60F Sessiz mod kapalı. Voicy sesi metne dönüştürürken durum mesajları gönderecek."
+start: |
+  👋 Merhaba. *Voicy* sesli iletileri ve ses dosyalarını (.ogg, .flac, .wav, .mp3) metne dönüştürür.
+
+  Bir sesli ileti gönderin ve Voicy onu metne dönüştürsün. Bot arayüz dilini değiştirmek için /language kullanın.
+
+  Voicy açık kaynaktır: https://github.com/backmeupplz/voicy.
+language: "\U0001F44B Bot arayüz dilini seçin."
+language_success: "\U0001F44D Voicy bu sohbette bot mesajları için artık *${language}* kullanacak."
+error_file_too_large: "_\U0001F46E Voicy 100 MB üzerindeki dosyaları desteklemez._"
+sunsetting: |
+  *Voicy'nin bu sohbette metne dönüştürmeye devam etmesi için tek seferlik bir bağış gerekiyor.*
+
+  Bağışlar sesi metne dönüştürmek için kullanılan hesaplama maliyetini karşılar. Etkinleştirmek istediğiniz sohbette /bağış gönderin.
+golden_borodutch_subscription_required: '👮 @golden\_borodutch kanalına abone olun; 50 ücretsiz Voicy metin dökümü kullanın veya bu sohbet için metne dönüştürmeyi etkinleştirmek üzere /donate kullanın.'
+golden_borodutch_free_transcriptions_exhausted: '👮 @golden\_borodutch üzerinden 50 ücretsiz Voicy metin dökümünün tamamını kullandınız. Bu sohbet için metne dönüştürmeyi etkinleştirmek üzere /donate kullanın.'
+golden_borodutch_membership_check_failed: '👮 Voicy bu kullanıcı için @golden\_borodutch üyeliğini doğrulayamadı. Botun o kanalın üyeliğini okuyabilmesi gerekir; daha sonra tekrar deneyin veya bu sohbeti etkinleştirmek için /donate kullanın.'
+already_paid: 'Bu sohbet için ses metne dönüştürme zaten etkin. Teşekkürler.'
+stripe_activation_confirmed: 'Voicy artık bu sohbet için etkin. Özel yerel metne dönüştürmeyi desteklediğiniz için teşekkürler.'
+telegram_stars_activation_confirmed: 'Voicy artık bu sohbet için etkin. Telegram Stars bağışı için teşekkürler.'
+telegram_stars_invoice_title: 'Voicy sohbet etkinleştirme'
+telegram_stars_invoice_description: 'Bu sohbet için özel yerel metne dönüştürmeyi etkinleştirmek üzere tek seferlik Telegram Stars bağışı.'
+telegram_stars_invoice_label: 'Voicy etkinleştirme: ${amount}'
+telegram_stars_button: '${amount} öde'
+pay: |
+  Voicy, sesi yerel hesaplama kullanarak metne dönüştürür. Bu, metne dönüştürmeyi özel tutar ve sesinizi üçüncü taraf metne dönüştürme API'lerine göndermekten kaçınır.
+
+  Yerel hesaplama çalıştırmak para maliyeti getirir. Tek seferlik bir bağış Voicy'yi bu sohbet için etkinleştirir ve daha fazla hesaplama kapasitesi eklememize yardımcı olur.
+
+  Bağışlar kullanıcı başına değil sohbet başınadır. Voicy ile özel mesajlarda bağış yaparsanız, Voicy özel sohbetinizde etkinleşir. Bir grubu etkinleştirmek istiyorsanız, o grubun içinde /donate komutunu çalıştırın.
+
+  Aşağıdan bir Telegram Stars kademesi seçin. Stripe ile ödeme hâlâ kullanılabilir veya herhangi bir tutarı 6,99 $ minimumla ödemek için <code>/donate 15.69</code> gönderin. Ayrıca <code>borodutch.eth</code> adresine en az 6,99 $ değerinde token gönderebilir ve işlemi @borodutch'a iletebilirsiniz.
+pay_custom: |
+  Bu sohbet için ses metne dönüştürmeyi etkinleştirmek üzere <b>${amount}</b> bağış yapın.
+
+  Yalnızca bu sohbet etkinleştirilecek.
+pay_amount_too_low: |
+  Minimum bağış <b>${amount}</b>.
+
+  <code>/donate ${amount}</code> gönderin veya /donate ile bir kademe seçin.
+pay_button: '${amount} bağışla'
+transcribe_all_true: 'Voicy artık bu sohbette *her sesli iletiyi metne dönüştürecek*.'
+transcribe_all_false: 'Voicy artık bu sohbette, biri /transcribe ile yanıtlamadıkça *yeni sesli mesajları yok sayacak*.'
+reply_to_voice: 'Bir sesli iletiye, video nota veya desteklenen bir ses dosyasına yanıt verin, ardından /transcribe gönderin.'
+guest_reply_to_media: 'Bir sesli iletiye, video nota veya desteklenen bir ses/video dosyasına @voicybot ile yanıt vererek metne dönüştürün.'
+error_queue: "_\U0001F46E Voicy o mesajı metne dönüştürmeye başlayamadı. Lütfen daha sonra tekrar deneyin._"
+error_donation_checkout: "_\U0001F46E Voicy bir bağış ödeme sayfası oluşturamadı. Lütfen daha sonra tekrar deneyin._"
+error_transcription_queue_full: "_\U0001F46E Bu sohbette metne dönüştürülmeyi bekleyen çok fazla sesli mesaj var. Lütfen mevcut iletiler bitince tekrar deneyin._"
+banned: 'Yasaklandınız; büyük olasılıkla ödeme sahtekarlığı nedeniyle. Bunun bir hata olduğunu düşünüyorsanız @borodutch ile iletişime geçin.'
+progress_processing: 'Metne dönüştürülüyor...'
+progress_retrying: 'Metne dönüştürülemedi; yeniden deneniyor...'
+progress_failed: 'Metne dönüştürülemedi. Lütfen daha sonra tekrar deneyin.'
+progress_partial: 'Metne dönüştürülüyor...'
+progress_partial_footer: 'Taslak metin; nihai metin hâlâ değişebilir.'
+completed_empty: 'Tamamlandı, ancak metin algılanmadı.'
+guest_result_truncated: 'Metin dökümü tek bir Misafir Modu yanıtından daha uzun. Tam metin için Voicy'yi sohbete ekleyin veya doğrudan ona ileti gönderin.'
