@@ -10,6 +10,7 @@ export const uiLanguages: UiLanguage[] = [
   { code: 'pt', name: 'Português' },
   { code: 'ru', name: 'Русский' },
   { code: 'uk', name: 'Українська' },
+  { code: 'tr', name: 'Türkçe' },
 ]
 
 export function uiLanguageForTelegramCode(code?: string): UiLanguage {

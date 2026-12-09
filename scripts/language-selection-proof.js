@@ -22,6 +22,7 @@ const languageCases = [
   ['pt', 'Português'],
   ['ru', 'Русский'],
   ['uk', 'Українська'],
+  ['tr', 'Türkçe'],
 ]
 
 function createContext({
@@ -132,6 +133,7 @@ function provesTelegramLanguageCodesInitializeSupportedChats() {
   assert.equal(uiLanguageForTelegramCode('es-MX').code, 'es')
   assert.equal(uiLanguageForTelegramCode('pt-BR').code, 'pt')
   assert.equal(uiLanguageForTelegramCode('uk').code, 'uk')
+  assert.equal(uiLanguageForTelegramCode('tr').code, 'tr')
   assert.equal(uiLanguageForTelegramCode('fr').code, 'en')
 }
 
