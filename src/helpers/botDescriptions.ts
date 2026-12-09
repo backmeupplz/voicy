@@ -92,6 +92,18 @@ export const botDescriptionTexts: BotDescriptionText[] = [
     shortDescription:
       'Перетворює голосові й відеоповідомлення, аудіо- й відеофайли на текст з Whisper — в особистих чатах і групах.',
   },
+  {
+    languageCode: 'tr',
+    intro:
+      "😎 Voicy, sesli mesajları ve görüntülü mesajları kendi GPU'larında Whisper ile metne dönüştürür; özel sohbetlerde ve gruplarda.",
+    commands:
+      'Ses ve video dosyalarını da metne dönüştürmek için /files, arayüz dilini değiştirmek için /language gönderin.',
+    donation: 'Her sohbet bir kez bağışla etkinleştirilir: /donate.',
+    sourceLabel: 'Açık kaynak',
+    supportLabel: 'Destek',
+    shortDescription:
+      'Sesli ve görüntülü mesajları, ses ve video dosyalarını Whisper ile metne dönüştürür; özel sohbetlerde ve gruplarda.',
+  },
 ]
 
 // The donation sentence is only true while the donation wall is on

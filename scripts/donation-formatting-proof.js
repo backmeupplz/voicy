@@ -9,7 +9,7 @@ const yaml = require('js-yaml')
 
 const { htmlI18n } = require('../dist/helpers/telegramMarkdown')
 
-const locales = ['de', 'en', 'es', 'pt', 'ru', 'uk']
+const locales = ['de', 'en', 'es', 'pt', 'ru', 'uk', 'tr']
 const localeDir = path.join(__dirname, '..', 'locales')
 const allowedHtmlTags = new Set(['b', '/b', 'code', '/code'])
 

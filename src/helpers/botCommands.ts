@@ -6,6 +6,7 @@ export type BotCommandDefinition = {
   russianDescription: string
   spanishDescription: string
   ukrainianDescription: string
+  turkishDescription: string
 }
 
 export const publicBotCommands: BotCommandDefinition[] = [
@@ -17,6 +18,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Запустить Войси',
     spanishDescription: 'Iniciar Voicy',
     ukrainianDescription: 'Запустити Voicy',
+    turkishDescription: "Voicy'yi başlat",
   },
   {
     command: 'help',
@@ -26,6 +28,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Показать помощь',
     spanishDescription: 'Mostrar ayuda',
     ukrainianDescription: 'Показати довідку',
+    turkishDescription: 'Yardımı göster',
   },
   {
     command: 'id',
@@ -35,6 +38,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Показать ID чата и пользователя',
     spanishDescription: 'Mostrar IDs del chat y del usuario',
     ukrainianDescription: 'Показати ID чату й користувача',
+    turkishDescription: 'Sohbet ve kullanıcı kimliklerini göster',
   },
   {
     command: 'language',
@@ -44,6 +48,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Сменить язык интерфейса',
     spanishDescription: 'Cambiar idioma de la interfaz',
     ukrainianDescription: 'Змінити мову інтерфейсу',
+    turkishDescription: 'Arayüz dilini değiştir',
   },
   {
     command: 'donate',
@@ -53,6 +58,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Помочь превращать голос в текст',
     spanishDescription: 'Ayudar a transcribir voz',
     ukrainianDescription: 'Допомогти перетворювати голос на текст',
+    turkishDescription: 'Sesi metne dönüştürmeye destek ol',
   },
   {
     command: 'files',
@@ -62,6 +68,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Включить или выключить аудиофайлы',
     spanishDescription: 'Activar o desactivar archivos de audio',
     ukrainianDescription: 'Увімкнути або вимкнути аудіофайли',
+    turkishDescription: 'Ses dosyalarını aç/kapat',
   },
   {
     command: 'silent',
@@ -71,6 +78,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Включить или выключить статусы',
     spanishDescription: 'Activar o desactivar estados',
     ukrainianDescription: 'Увімкнути або вимкнути статуси',
+    turkishDescription: 'Durum mesajlarını aç/kapat',
   },
   {
     command: 'lock',
@@ -80,6 +88,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Ограничить команды админами',
     spanishDescription: 'Restringir comandos a admins del grupo',
     ukrainianDescription: 'Обмежити команди адміністраторами',
+    turkishDescription: 'Komutları grup yöneticileriyle sınırla',
   },
   {
     command: 'transcribe_all',
@@ -89,6 +98,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Превращать все голосовые в текст',
     spanishDescription: 'Transcribir todos los audios',
     ukrainianDescription: 'Перетворювати всі голосові на текст',
+    turkishDescription: 'Her sesli mesajı metne dönüştür',
   },
   {
     command: 'transcribe',
@@ -98,6 +108,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Превратить сообщение в ответе в текст',
     spanishDescription: 'Transcribir el mensaje respondido',
     ukrainianDescription: 'Перетворити повідомлення у відповіді на текст',
+    turkishDescription: 'Yanıtlanan mesajı metne dönüştür',
   },
   {
     command: 'privacy',
@@ -107,6 +118,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Открыть политику приватности',
     spanishDescription: 'Abrir la política de privacidad',
     ukrainianDescription: 'Відкрити політику приватності',
+    turkishDescription: 'Gizlilik politikasını aç',
   },
   {
     command: 'promos',
@@ -116,6 +128,7 @@ export const publicBotCommands: BotCommandDefinition[] = [
     russianDescription: 'Кнопки других наших ботов: вкл/выкл',
     spanishDescription: 'Botones de nuestros otros bots: sí/no',
     ukrainianDescription: 'Кнопки інших наших ботів: увімк/вимк',
+    turkishDescription: 'Diğer botlarımızın düğmeleri: aç/kapat',
   },
 ]
 

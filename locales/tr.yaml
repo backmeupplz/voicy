@@ -43,7 +43,7 @@ error_file_too_large: "_\U0001F46E Voicy 100 MB üzerindeki dosyaları desteklem
 sunsetting: |
   *Voicy'nin bu sohbette metne dönüştürmeye devam etmesi için tek seferlik bir bağış gerekiyor.*
 
-  Bağışlar sesi metne dönüştürmek için kullanılan hesaplama maliyetini karşılar. Etkinleştirmek istediğiniz sohbette /bağış gönderin.
+  Bağışlar sesi metne dönüştürmek için kullanılan hesaplama maliyetini karşılar. Etkinleştirmek istediğiniz sohbette /donate gönderin.
 golden_borodutch_subscription_required: '👮 @golden\_borodutch kanalına abone olun; 50 ücretsiz Voicy metin dökümü kullanın veya bu sohbet için metne dönüştürmeyi etkinleştirmek üzere /donate kullanın.'
 golden_borodutch_free_transcriptions_exhausted: '👮 @golden\_borodutch üzerinden 50 ücretsiz Voicy metin dökümünün tamamını kullandınız. Bu sohbet için metne dönüştürmeyi etkinleştirmek üzere /donate kullanın.'
 golden_borodutch_membership_check_failed: '👮 Voicy bu kullanıcı için @golden\_borodutch üyeliğini doğrulayamadı. Botun o kanalın üyeliğini okuyabilmesi gerekir; daha sonra tekrar deneyin veya bu sohbeti etkinleştirmek için /donate kullanın.'
@@ -85,4 +85,4 @@ progress_failed: 'Metne dönüştürülemedi. Lütfen daha sonra tekrar deneyin.
 progress_partial: 'Metne dönüştürülüyor...'
 progress_partial_footer: 'Taslak metin; nihai metin hâlâ değişebilir.'
 completed_empty: 'Tamamlandı, ancak metin algılanmadı.'
-guest_result_truncated: 'Metin dökümü tek bir Misafir Modu yanıtından daha uzun. Tam metin için Voicy'yi sohbete ekleyin veya doğrudan ona ileti gönderin.'
+guest_result_truncated: "Metin dökümü tek bir Misafir Modu yanıtından daha uzun. Tam metin için Voicy'yi sohbete ekleyin veya doğrudan ona ileti gönderin."

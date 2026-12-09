@@ -15,6 +15,7 @@ const supportedLocaleFiles = [
   'pt.yaml',
   'ru.yaml',
   'uk.yaml',
+  'tr.yaml',
 ]
 
 function uniq(values) {

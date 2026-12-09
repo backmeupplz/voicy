@@ -8,6 +8,7 @@ const commandLocales = [
   { languageCode: 'pt', descriptionKey: 'portugueseDescription' },
   { languageCode: 'ru', descriptionKey: 'russianDescription' },
   { languageCode: 'uk', descriptionKey: 'ukrainianDescription' },
+  { languageCode: 'tr', descriptionKey: 'turkishDescription' },
 ] as const
 
 function commandsForLocale(
