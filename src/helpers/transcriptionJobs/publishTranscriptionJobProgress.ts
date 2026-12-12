@@ -83,7 +83,7 @@ async function claimSilentStatusMessagePublish(
       ],
     },
     { $set: { statusMessagePublishingAt: now } },
-    { new: true }
+    { returnDocument: 'after' }
   )
 
   return Boolean(claimedJob)

@@ -1,5 +1,5 @@
 import * as findorcreate from 'mongoose-findorcreate'
-import { FindOrCreate } from '@typegoose/typegoose/lib/defaultClasses'
+import { FindOrCreate } from '@/models/FindOrCreate'
 import {
   Severity,
   getModelForClass,

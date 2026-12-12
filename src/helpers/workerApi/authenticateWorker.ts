@@ -44,7 +44,7 @@ export default async function authenticateWorker(
     : await WorkerClientModel.findOneAndUpdate(
         filter,
         { $set: { lastSeenAt: new Date() } },
-        { new: true }
+        { returnDocument: 'after' }
       )
   if (!workerClient) {
     response.status(401).json({ error: 'invalid_worker_token' })

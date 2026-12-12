@@ -203,7 +203,7 @@ async function status(
   const doc = await BroadcastModel.findOneAndUpdate(
     { id },
     { lastStatusAt: new Date() },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: 'after' }
   )
   await post('status', {
     id,
@@ -430,7 +430,7 @@ async function send(api: Api, cfg: BroadcastConfig) {
     doc = await BroadcastModel.findOneAndUpdate(
       { id: cfg.id },
       { drawnAt: new Date(), state: 'drawn' },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     )
     await report(cfg.id, rows, 'drawn')
   }
@@ -461,7 +461,7 @@ async function send(api: Api, cfg: BroadcastConfig) {
     const r = await BroadcastRecipientModel.findOneAndUpdate(
       { broadcast: cfg.id, arm: 'a', state: 'drawn' },
       { state: 'sending' },
-      { sort: { rank: 1 }, new: true }
+      { sort: { rank: 1 }, returnDocument: 'after' }
     )
     if (!r) {
       await BroadcastModel.updateOne(

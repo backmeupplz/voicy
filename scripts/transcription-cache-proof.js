@@ -466,7 +466,7 @@ async function provesCompletionCacheUpsertShape() {
     upserts[0][1].$set.expiresAt instanceof Date,
     'cache entries should carry a TTL expiry date'
   )
-  assert.deepEqual(upserts[0][2], { upsert: true, new: true })
+  assert.deepEqual(upserts[0][2], { upsert: true, returnDocument: 'after' })
 }
 
 function provesTtlIndexAndNoFailureCaching() {

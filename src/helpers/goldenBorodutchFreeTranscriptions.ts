@@ -222,7 +222,7 @@ const mongoFreeTranscriptionStore: FreeTranscriptionStore = {
         $inc: { transcriptionsUsed: 1 },
         ...membershipUpdate(telegramUserId, membership),
       },
-      { new: true }
+      { returnDocument: 'after' }
     ).exec()
     return record
       ? { transcriptionsUsed: record.transcriptionsUsed }

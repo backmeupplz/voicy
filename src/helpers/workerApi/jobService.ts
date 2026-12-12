@@ -249,7 +249,7 @@ export async function claimDownloadJob(
       },
       $inc: { attempts: 1 },
     },
-    { sort: createdAtSort(bucket), new: true }
+    { sort: createdAtSort(bucket), returnDocument: 'after' }
   )
 
   if (job) {
@@ -302,7 +302,7 @@ export async function claimReadyJobFromBucket(
         heartbeatAt: now,
       },
     },
-    { sort: readyJobSort(bucket), new: true }
+    { sort: readyJobSort(bucket), returnDocument: 'after' }
   )
 
   if (job) {
@@ -334,7 +334,7 @@ export async function startTranscriptionJob(
         heartbeatAt: now,
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!job) {
     throw new WorkerApiError(404, 'job_not_found')
@@ -370,7 +370,7 @@ export async function claimNextJob(workerClient: DocumentType<WorkerClient>) {
       },
       $inc: { attempts: 1 },
     },
-    { sort: { createdAt: 1 }, new: true }
+    { sort: { createdAt: 1 }, returnDocument: 'after' }
   )
 
   if (legacyJob) {
@@ -416,7 +416,7 @@ export async function markJobDownloaded(
       },
       $unset: { lastError: '' },
     },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!job) {
     throw new WorkerApiError(404, 'job_not_found')
@@ -466,7 +466,7 @@ export async function heartbeatJob(
       },
     },
     { $set: { heartbeatAt: new Date() } },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!job) {
     throw new WorkerApiError(404, 'job_not_found')
@@ -516,7 +516,7 @@ export async function updateJobProgress(
         lastProgressAt: now,
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!job) {
     throw new WorkerApiError(404, 'job_not_found')
@@ -569,7 +569,7 @@ export async function completeJob(
       },
       $unset: { lastError: '' },
     },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!job) {
     throw new WorkerApiError(404, 'job_not_found')
@@ -607,7 +607,7 @@ export async function completeJob(
       },
       $unset: { lastError: '', activeMediaCacheKey: '' },
     },
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!completedJob) {
     throw new WorkerApiError(404, 'job_not_found')
@@ -667,7 +667,7 @@ export async function failJob(
       },
     },
     update,
-    { new: true }
+    { returnDocument: 'after' }
   )
   if (!job) {
     throw new WorkerApiError(404, 'job_not_found')

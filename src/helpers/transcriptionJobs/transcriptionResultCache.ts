@@ -93,7 +93,7 @@ export async function cacheCompletedTranscriptionJob(
         expiresAt: transcriptionResultCacheExpiresAt(),
       },
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: 'after' }
   )
 }
 

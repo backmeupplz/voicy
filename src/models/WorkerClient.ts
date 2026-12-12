@@ -3,7 +3,6 @@ import { Schema } from 'mongoose'
 import {
   Severity,
   getModelForClass,
-  index,
   modelOptions,
   prop,
 } from '@typegoose/typegoose'
@@ -15,7 +14,6 @@ export interface WorkerClientCapabilities {
   gpu?: string
 }
 
-@index({ tokenHash: 1 }, { unique: true })
 @modelOptions({
   schemaOptions: { timestamps: true },
   options: { allowMixed: Severity.ALLOW },

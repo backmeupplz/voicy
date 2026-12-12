@@ -1,12 +1,10 @@
 import {
   Severity,
   getModelForClass,
-  index,
   modelOptions,
   prop,
 } from '@typegoose/typegoose'
 
-@index({ telegramUserId: 1 }, { unique: true })
 @modelOptions({
   schemaOptions: { timestamps: true },
   options: { allowMixed: Severity.ALLOW },

@@ -255,7 +255,6 @@ async function enqueueTranscription(
       forwardedFromUserId: sourceMessage.forward_from?.id
         ? String(sourceMessage.forward_from.id)
         : undefined,
-      forwardSenderName: sourceMessage.forward_sender_name,
       uiLocale: ctx.dbchat.uiLanguage,
     })
   } catch (error) {
