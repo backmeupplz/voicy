@@ -1,12 +1,16 @@
 # Tray switch for which Voicy worker takes new jobs. While a Steam game runs,
 # new jobs go to another worker; when the game exits they come back here.
+# It also runs $HookDir\game-start.ps1 when a game starts and game-stop.ps1 when
+# it exits (and once at start, for the current state), if they exist: other
+# background work on this PC, such as a CI runner, can pause while you play.
 # Start at logon (HKCU Run) through conhost --headless: with Windows Terminal as
 # the default console, -WindowStyle Hidden still shows a window, and closing it
 # kills the tray.
 #   conhost.exe --headless powershell.exe -NoProfile -ExecutionPolicy Bypass -File <this file>
 param(
   [string]$EnvPath = "C:\voicy-worker\voicy-worker.env.ps1",
-  [string]$LogPath = "C:\voicy-worker\logs\switch.log"
+  [string]$LogPath = "C:\voicy-worker\logs\switch.log",
+  [string]$HookDir = "C:\voicy-worker\hooks"
 )
 
 $mutex = New-Object System.Threading.Mutex($false, "Local\VoicyWorkerSwitch")
@@ -18,6 +22,15 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $headers = @{ Authorization = "Bearer $env:VOICY_WORKER_TOKEN" }
 $script:list = $null
 $script:gaming = $false
+$script:hookGaming = $null # unknown at start, so the first tick runs the hook for the current state
+
+# Hidden through conhost --headless, for the same reason as the tray itself.
+function Invoke-GameHook([bool]$Gaming) {
+  $hook = Join-Path $HookDir $(if ($Gaming) { "game-start.ps1" } else { "game-stop.ps1" })
+  if (-not (Test-Path $hook)) { return }
+  Start-Process conhost.exe -ArgumentList "--headless", "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$hook`""
+  Add-Content -Path $LogPath -ErrorAction SilentlyContinue -Value "$(Get-Date -Format o) ran $hook"
+}
 
 function Invoke-Workers([string]$Activate) {
   try {
@@ -96,6 +109,11 @@ $timer.Interval = 5000
 $timer.add_Tick({
   # Steam keeps the running game's app id here (0 when none).
   $game = [int](Get-ItemProperty "HKCU:\Software\Valve\Steam" -ErrorAction SilentlyContinue).RunningAppID
+  # The hooks don't depend on the Voicy backend being reachable.
+  if ([bool]$game -ne $script:hookGaming) {
+    $script:hookGaming = [bool]$game
+    Invoke-GameHook $script:hookGaming
+  }
   $target = $null
   if ($script:list -and [bool]$game -ne $script:gaming) {
     $self = $script:list.self
