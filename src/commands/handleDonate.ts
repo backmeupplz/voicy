@@ -86,7 +86,7 @@ export default async function handleDonate(ctx: Context) {
   if (ctx.dbchat.paid) {
     await ctx.reply(markdownI18n(ctx, 'already_paid'), {
       parse_mode: 'Markdown',
-      disable_web_page_preview: true,
+      link_preview_options: { is_disabled: true },
     })
   } else {
     try {
@@ -104,7 +104,7 @@ export default async function handleDonate(ctx: Context) {
           }),
           {
             parse_mode: 'HTML',
-            disable_web_page_preview: true,
+            link_preview_options: { is_disabled: true },
           }
         )
         return
@@ -118,7 +118,7 @@ export default async function handleDonate(ctx: Context) {
           }),
           {
             parse_mode: 'HTML',
-            disable_web_page_preview: true,
+            link_preview_options: { is_disabled: true },
             reply_markup: {
               inline_keyboard: [
                 [checkoutButton(ctx, session, requestedAmount)],
@@ -140,7 +140,7 @@ export default async function handleDonate(ctx: Context) {
       console.log('Not paid, sending message')
       await ctx.reply(htmlI18n(ctx, 'pay'), {
         parse_mode: 'HTML',
-        disable_web_page_preview: true,
+        link_preview_options: { is_disabled: true },
         reply_markup: {
           inline_keyboard: [
             ...starsButtons,
@@ -154,7 +154,7 @@ export default async function handleDonate(ctx: Context) {
       console.log('error sending checkout', error)
       await ctx.reply(markdownI18n(ctx, 'error_donation_checkout'), {
         parse_mode: 'Markdown',
-        disable_web_page_preview: true,
+        link_preview_options: { is_disabled: true },
       })
     }
   }

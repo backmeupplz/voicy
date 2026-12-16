@@ -303,7 +303,7 @@ async function assertActivationNotificationBehavior() {
       'activation confirmation should use Telegram Markdown'
     )
     assert(
-      sentMessages[0].options.disable_web_page_preview === true,
+      sentMessages[0].options.link_preview_options?.is_disabled === true,
       'activation confirmation should disable web previews'
     )
 

@@ -25,7 +25,7 @@ export async function replyWithPromo(ctx: Context, text: string) {
         )
       : null
   await ctx.reply(text + markdown(d?.promo), {
-    disable_web_page_preview: true,
+    link_preview_options: { is_disabled: true },
     parse_mode: 'Markdown',
     reply_markup: keyboard(d?.promo) as InlineKeyboardMarkup | undefined,
   })

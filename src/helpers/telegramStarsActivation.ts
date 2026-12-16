@@ -303,7 +303,7 @@ export async function sendTelegramStarsActivationConfirmation(
       telegramStarsActivationConfirmationText(chat),
       {
         parse_mode: 'Markdown',
-        disable_web_page_preview: true,
+        link_preview_options: { is_disabled: true },
       }
     )
   } catch (error) {

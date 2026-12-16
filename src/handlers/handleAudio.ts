@@ -252,9 +252,10 @@ async function enqueueTranscription(
       activeMediaCacheKey: mediaCacheKey,
       sourceKind: sourceKindFromTelegramSourceType(audio.sourceType),
       requestedByUserId: ctx.from?.id ? String(ctx.from.id) : undefined,
-      forwardedFromUserId: sourceMessage.forward_from?.id
-        ? String(sourceMessage.forward_from.id)
-        : undefined,
+      forwardedFromUserId:
+        sourceMessage.forward_origin?.type === 'user'
+          ? String(sourceMessage.forward_origin.sender_user.id)
+          : undefined,
       uiLocale: ctx.dbchat.uiLanguage,
     })
   } catch (error) {

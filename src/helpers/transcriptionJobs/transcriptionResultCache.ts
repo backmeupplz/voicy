@@ -161,10 +161,14 @@ function cachedReplayJob(
     fileName: media.file_name,
     sourceKind: sourceKindFromTelegramSourceType(media.sourceType),
     requestedByUserId: ctx.from?.id ? String(ctx.from.id) : undefined,
-    forwardedFromUserId: sourceMessage.forward_from?.id
-      ? String(sourceMessage.forward_from.id)
-      : undefined,
-    forwardedSenderName: sourceMessage.forward_sender_name,
+    forwardedFromUserId:
+      sourceMessage.forward_origin?.type === 'user'
+        ? String(sourceMessage.forward_origin.sender_user.id)
+        : undefined,
+    forwardedSenderName:
+      sourceMessage.forward_origin?.type === 'hidden_user'
+        ? sourceMessage.forward_origin.sender_user_name
+        : undefined,
     uiLocale: ctx.dbchat.uiLanguage,
     resultText: cached.resultText,
     resultParts: cached.resultParts,

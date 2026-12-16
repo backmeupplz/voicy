@@ -9,7 +9,7 @@ export default async function ensurePaidChat(ctx: Context) {
   await ctx.reply(markdownI18n(ctx, 'sunsetting'), {
     parse_mode: 'Markdown',
     reply_to_message_id: ctx.msg.message_id,
-    disable_web_page_preview: true,
+    link_preview_options: { is_disabled: true },
   })
   return false
 }
