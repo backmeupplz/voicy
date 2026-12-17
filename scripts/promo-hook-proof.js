@@ -46,6 +46,22 @@ async function main() {
   // never in groups
   assert.equal(promo.decide(cfg, 'voicy', 's', inArm('a'), 'supergroup', 'en', undefined), null)
 
+  // several running private campaigns split users, nobody is in two
+  const two = { ...cfg, campaigns: [{ ...c, target: 'https://t.me/randymbot', id: 'tp2' }, c] }
+  const seen = { tp1: 0, tp2: 0 }
+  for (let u = 1; u <= 2000; u++) {
+    const d = promo.decide(two, 'voicy', 's', u, 'private', 'en', undefined)
+    // the same person always lands in the same campaign
+    assert.equal(promo.decide(two, 'voicy', 's', u, 'private', 'en', undefined).campaign, d.campaign)
+    // and in the same one whatever order campaigns.json lists them in
+    assert.equal(promo.decide({ ...two, campaigns: [...two.campaigns].reverse() }, 'voicy', 's', u, 'private', 'en', undefined).campaign, d.campaign)
+    seen[d.campaign]++
+  }
+  assert.ok(Math.abs(seen.tp1 / 2000 - 0.5) < 0.05 && Math.abs(seen.tp2 / 2000 - 0.5) < 0.05, JSON.stringify(seen))
+  // a campaign that isn't running leaves everyone to the other
+  const stopped = { ...two, campaigns: [{ ...two.campaigns[0], status: 'stopped' }, c] }
+  for (let u = 1; u <= 50; u++) assert.equal(promo.decide(stopped, 'voicy', 's', u, 'private', 'en', undefined).campaign, 'tp1')
+
   // replyWithPromo: groups never ask for a promo; without a config nothing is added
   const replies = []
   const ctx = (type) => ({

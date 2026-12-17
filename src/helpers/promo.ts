@@ -212,13 +212,27 @@ export function decide(
   )
     return null
   const l = baseLang(code)
-  const c = cfg.campaigns.find(
-    (c) =>
-      usable(cfg, bot, c) &&
-      c.chats.includes(chat) &&
-      c.langs.includes(l) &&
-      c.text[l]
-  )
+  // Several private campaigns may run at once: each person belongs to exactly one
+  // of the eligible ones (by a hash of the user alone, campaigns in id order), so
+  // nobody is in two tests and the per-person cap is shared by construction. A
+  // campaign starting or stopping reshuffles who is in which; with one eligible
+  // campaign this is the old behavior.
+  const eligible = cfg.campaigns
+    .filter(
+      (c) =>
+        usable(cfg, bot, c) &&
+        c.chats.includes(chat) &&
+        c.langs.includes(l) &&
+        c.text[l]
+    )
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+  const c =
+    eligible[
+      Math.min(
+        eligible.length - 1,
+        Math.floor(bucket('slot', user) * eligible.length)
+      )
+    ]
   if (!c) return null
   const unit = unitOf(salt, c.id, user)
   const v = arm(c, user)
