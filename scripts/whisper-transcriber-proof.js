@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+require('./own-tmp')
 const fs = require('fs/promises')
 const os = require('os')
 const path = require('path')

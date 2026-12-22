@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+require('./own-tmp')
 process.env.TOKEN = process.env.TOKEN || '000000:test-token'
 process.env.STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || 'sk_test_dummy'
 process.env.STRIPE_WEBHOOK_SIGNING_SECRET =
