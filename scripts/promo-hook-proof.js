@@ -6,7 +6,8 @@ require('reflect-metadata')
 const assert = require('assert')
 
 const promo = require('../dist/helpers/promo')
-const { replyWithPromo } = require('../dist/helpers/promoHost')
+const handleMore = require('../dist/commands/handleMore').default
+const { promoHook, replyWithPromo } = require('../dist/helpers/promoHost')
 const { campaignInviteLinkNames } = require('../dist/helpers/promoStart')
 
 const cfg = {
@@ -75,6 +76,51 @@ async function main() {
   assert.deepEqual(replies.map((r) => r.text), ['Hi', 'Hello'])
   assert.equal(replies[1].extra.parse_mode, 'Markdown')
   assert.equal(replies[1].extra.reply_markup, undefined)
+
+  // /more: only in private chats, Plaintext first, recorded once it went out
+  const recorded = []
+  promoHook.record = async (d) => void recorded.push(d)
+  process.env.PROMO_TOKEN = 'tok'
+  const more = async (uiLanguage, type = 'private') => {
+    replies.length = 0
+    await handleMore({ ...ctx(type), from: { id: 42 }, dbchat: { uiLanguage } })
+    return replies[0] && { lines: replies[0].text.split('\n\n'), buttons: replies[0].extra.reply_markup.inline_keyboard.flat() }
+  }
+  for (const type of ['group', 'supergroup']) assert.equal(await more('en', type), undefined)
+  assert.deepEqual(recorded, [])
+  for (const [code, maker] of [
+    ['en', 'From the makers of this bot'],
+    ['ru', 'От создателей этого бота'],
+    ['es', 'De los creadores de este bot'],
+    ['pt', 'Dos criadores deste bot'],
+  ]) {
+    const { lines, buttons } = await more(code)
+    assert.equal(lines.length, buttons.length)
+    assert.ok(lines[0].includes('Plaintext') && lines[0].includes(maker))
+    assert.ok(lines[1].includes('VideoDownloadBot') && lines[1].includes(maker))
+    for (const line of lines) assert.ok(line.includes(maker) || line.includes('From the makers of this bot'), line)
+    for (const b of buttons) assert.ok(b.text.length <= 40, b.text)
+    assert.equal(buttons[1].url, 'https://t.me/videodownloadbot?start=more1-a-voicy')
+    for (const b of buttons.slice(1)) assert.match(b.url, /^https:\/\/t\.me\/[a-z_]+bot\?start=more1-a-voicy$/)
+  }
+  assert.deepEqual(await more('de'), await more('en'))
+  // straight to the site until campaigns.json has the campaign, then through /go
+  const unit = promo.unitOf('tok', 'more1', 42)
+  assert.match((await more('en')).buttons[0].url, /^https:\/\/getplaintext\.org\/\?utm_source=voicy&.*utm_campaign=more1-a/)
+  for (const bad of [{}, { ...cfg, campaigns: {} }, { ...cfg, campaigns: [null] }, { campaigns: [{ ...c, id: 'more1' }] }]) {
+    promoHook.config = () => bad
+    assert.match((await more('en')).buttons[0].url, /^https:\/\/getplaintext\.org\//)
+  }
+  promoHook.config = () => ({ ...cfg, campaigns: [{ ...c, id: 'more1' }] })
+  assert.equal((await more('en')).buttons[0].url, `https://lumen.borodutch.com/go/more1/a?u=${unit}`)
+  const { campaign, arm, unit: u, promo: shown } = recorded.pop()
+  assert.deepEqual([campaign, arm, u, !!shown], ['more1', 'a', unit, true])
+  // promos off: it answers and reports nothing
+  recorded.length = 0
+  process.env.PROMO = 'off'
+  assert.equal((await more('en')).lines.length, 8)
+  assert.deepEqual(recorded, [])
+  delete process.env.PROMO
 
   // invite links the channel campaigns need
   const channel = {

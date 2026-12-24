@@ -47,6 +47,7 @@ import handleHelp from '@/commands/handleHelp'
 import handleId from '@/commands/handleId'
 import handleLanguage from '@/commands/handleLanguage'
 import handleLock from '@/commands/handleLock'
+import handleMore from '@/commands/handleMore'
 import handleMyChatMember from '@/handlers/handleMyChatMember'
 import handlePrivacy from '@/commands/handlePrivacy'
 import handlePromos from '@/commands/handlePromos'
@@ -109,6 +110,7 @@ async function runApp() {
   bot.command('silent', checkAdminLock, handleSilent)
   bot.command('privacy', checkAdminLock, handlePrivacy)
   bot.command('promos', checkAdminLock, handlePromos)
+  bot.command('more', handleMore)
   bot.command('language', checkAdminLock, handleLanguage)
   bot.command('transcribe_all', checkAdminLock, handleTranscribeAll)
   bot.command('transcribe', checkAdminLock, handleTranscribe)

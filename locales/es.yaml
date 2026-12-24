@@ -17,6 +17,7 @@ help: |
   /transcribe — convertir en texto el mensaje de voz o audio al que respondes
   /privacy — abrir la política de privacidad
   /promos — activar o desactivar los botones de nuestros otros bots en este grupo
+  /more — más del creador de Voicy, en el chat privado con el bot
 
   Voicy ahora usa workers para convertir mensajes en texto. Voicy es de código abierto: https://github.com/backmeupplz/voicy.
 error_group: "😅 Este comando solo funciona en chats de grupo."

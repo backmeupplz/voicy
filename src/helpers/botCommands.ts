@@ -130,6 +130,16 @@ export const publicBotCommands: BotCommandDefinition[] = [
     ukrainianDescription: 'Кнопки інших наших ботів: увімк/вимк',
     turkishDescription: 'Diğer botlarımızın düğmeleri: aç/kapat',
   },
+  {
+    command: 'more',
+    description: 'More from the maker (private chat)',
+    germanDescription: 'Mehr vom Entwickler (Privatchat)',
+    portugueseDescription: 'Mais do criador (chat privado)',
+    russianDescription: 'Другие проекты автора (в личке)',
+    spanishDescription: 'Más del creador (chat privado)',
+    ukrainianDescription: 'Інші проєкти автора (в особистих)',
+    turkishDescription: 'Yapımcıdan daha fazlası (özel sohbet)',
+  },
 ]
 
 export const allBotCommands = publicBotCommands.map(

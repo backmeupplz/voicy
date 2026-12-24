@@ -17,6 +17,7 @@ help: |
   /transcribe — Yanıtladığınız sesli veya ses dosyası mesajını metne dönüştür
   /privacy — Gizlilik politikasını aç
   /promos — Bu grupta diğer botlarımız için düğmeleri aç veya kapat
+  /more — Voicy'nin yapımcısından daha fazlası, botla özel sohbette
 
   Voicy artık iletileri metne dönüştürmek için worker'lar kullanıyor. Voicy açık kaynaktır: https://github.com/backmeupplz/voicy.
 error_group: "😅 Bu komut yalnızca grup sohbetlerinde çalışır."

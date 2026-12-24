@@ -17,6 +17,7 @@ help: |
   /transcribe — die Sprachnachricht oder Audiodatei transkribieren, auf die du antwortest
   /privacy — Datenschutzerklärung öffnen
   /promos — Buttons für unsere anderen Bots in dieser Gruppe ein- oder ausschalten
+  /more — mehr vom Entwickler von Voicy, im privaten Chat mit dem Bot
 
   Voicy nutzt jetzt Worker, um Nachrichten in Text umzuwandeln. Voicy ist Open Source: https://github.com/backmeupplz/voicy.
 error_group: "😅 Dieser Befehl funktioniert nur in Gruppenchats."
