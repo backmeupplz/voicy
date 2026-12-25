@@ -17,20 +17,20 @@ const CAMPAIGN = 'more1'
 
 const PLAINTEXT: Texts = {
   en: [
-    "🔐 From the makers of this bot: Plaintext, an open-source password manager whose server can't read your passwords",
-    '🔐 Plaintext: password manager',
+    "🔐 From the makers of this bot: Plaintext, a post-quantum password manager whose server can't read your passwords",
+    '🔐 Post-quantum password manager',
   ],
   ru: [
-    '🔐 От создателей этого бота: Plaintext, менеджер паролей с открытым кодом, сервер которого не может прочитать ваши пароли',
-    '🔐 Plaintext: менеджер паролей',
+    '🔐 От создателей этого бота: Plaintext, постквантовый менеджер паролей, сервер которого не может прочитать ваши пароли',
+    '🔐 Постквантовый менеджер паролей',
   ],
   es: [
-    '🔐 De los creadores de este bot: Plaintext, un gestor de contraseñas de código abierto cuyo servidor no puede leerlas',
-    '🔐 Plaintext: gestor de contraseñas',
+    '🔐 De los creadores de este bot: Plaintext, un gestor de contraseñas poscuántico cuyo servidor no puede leerlas',
+    '🔐 Gestor de contraseñas poscuántico',
   ],
   pt: [
-    '🔐 Dos criadores deste bot: Plaintext, um gerenciador de senhas de código aberto cujo servidor não consegue lê-las',
-    '🔐 Plaintext: gerenciador de senhas',
+    '🔐 Dos criadores deste bot: Plaintext, um gerenciador de senhas pós-quântico cujo servidor não consegue lê-las',
+    '🔐 Gerenciador de senhas pós-quântico',
   ],
 }
 
