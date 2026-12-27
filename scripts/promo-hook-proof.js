@@ -91,13 +91,12 @@ async function main() {
   assert.deepEqual(recorded, [])
   // every interface language gets its own texts, not the English fallback
   const english = await more('en')
-  assert.equal(english.lines.length, 8)
+  assert.equal(english.lines.length, 7)
   for (const { code } of uiLanguages) {
     const { lines, buttons } = await more(code)
-    assert.equal(lines.length, 8)
-    assert.equal(buttons.length, 8)
+    assert.equal(lines.length, 7)
+    assert.equal(buttons.length, 7)
     assert.ok(lines[0].includes('Plaintext') && lines[1].includes('VideoDownloadBot'), code)
-    // Check my text, the last one, has only some of the languages
     if (code !== 'en')
       for (let i = 0; i < 7; i++) {
         assert.notEqual(lines[i], english.lines[i], code)
@@ -123,7 +122,7 @@ async function main() {
   // promos off: it answers and reports nothing
   recorded.length = 0
   process.env.PROMO = 'off'
-  assert.equal((await more('en')).lines.length, 8)
+  assert.equal((await more('en')).lines.length, 7)
   assert.deepEqual(recorded, [])
   delete process.env.PROMO
 

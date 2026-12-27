@@ -1,8 +1,7 @@
 // What /more says about each product, per language: the lines and buttons are
 // copied from Prime Radiant's projects/telegram-bots/promo-targets.json
 // (honest, each says it's from the same maker), so change them there first. zh
-// covers both Chinese interfaces. A language without a text gets English:
-// Check my text only checks Russian, Ukrainian and English.
+// covers both Chinese interfaces. A language without a text gets English.
 export type Texts = { en: Text } & Record<string, Text>
 type Text = [line: string, button: string]
 
@@ -664,20 +663,6 @@ export const BOTS: Record<string, Texts> = {
     zh: [
       '📋 来自本机器人的作者：Temply 可保存消息模板，供你粘贴到任意聊天中',
       '📋 Temply：消息模板',
-    ],
-  },
-  check_my_text_bot: {
-    en: [
-      '✍️ From the makers of this bot: Check my text checks spelling in your Telegram channel posts',
-      '✍️ Check my text: channel spellcheck',
-    ],
-    ru: [
-      '✍️ От создателей этого бота: Check my text проверяет орфографию в постах вашего Telegram-канала',
-      '✍️ Check my text: орфография канала',
-    ],
-    uk: [
-      '✍️ Від творців цього бота: Check my text перевіряє правопис у дописах вашого Telegram-каналу',
-      '✍️ Check my text: правопис каналу',
     ],
   },
 }
