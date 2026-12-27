@@ -7,6 +7,7 @@ const assert = require('assert')
 
 const promo = require('../dist/helpers/promo')
 const handleMore = require('../dist/commands/handleMore').default
+const { uiLanguages } = require('../dist/helpers/language/uiLanguages')
 const { promoHook, replyWithPromo } = require('../dist/helpers/promoHost')
 const { campaignInviteLinkNames } = require('../dist/helpers/promoStart')
 
@@ -88,22 +89,26 @@ async function main() {
   }
   for (const type of ['group', 'supergroup']) assert.equal(await more('en', type), undefined)
   assert.deepEqual(recorded, [])
-  for (const [code, maker] of [
-    ['en', 'From the makers of this bot'],
-    ['ru', 'От создателей этого бота'],
-    ['es', 'De los creadores de este bot'],
-    ['pt', 'Dos criadores deste bot'],
-  ]) {
+  // every interface language gets its own texts, not the English fallback
+  const english = await more('en')
+  assert.equal(english.lines.length, 8)
+  for (const { code } of uiLanguages) {
     const { lines, buttons } = await more(code)
-    assert.equal(lines.length, buttons.length)
-    assert.ok(lines[0].includes('Plaintext') && lines[0].includes(maker))
-    assert.ok(lines[1].includes('VideoDownloadBot') && lines[1].includes(maker))
-    for (const line of lines) assert.ok(line.includes(maker) || line.includes('From the makers of this bot'), line)
+    assert.equal(lines.length, 8)
+    assert.equal(buttons.length, 8)
+    assert.ok(lines[0].includes('Plaintext') && lines[1].includes('VideoDownloadBot'), code)
+    // Check my text, the last one, has only some of the languages
+    if (code !== 'en')
+      for (let i = 0; i < 7; i++) {
+        assert.notEqual(lines[i], english.lines[i], code)
+        assert.notEqual(buttons[i].text, english.buttons[i].text, code)
+      }
+    for (const line of lines) assert.ok(line.length <= 120, line)
     for (const b of buttons) assert.ok(b.text.length <= 40, b.text)
     assert.equal(buttons[1].url, 'https://t.me/videodownloadbot?start=more1-a-voicy')
     for (const b of buttons.slice(1)) assert.match(b.url, /^https:\/\/t\.me\/[a-z_]+bot\?start=more1-a-voicy$/)
   }
-  assert.deepEqual(await more('de'), await more('en'))
+  assert.deepEqual(await more('kk'), english)
   // straight to the site until campaigns.json has the campaign, then through /go
   const unit = promo.unitOf('tok', 'more1', 42)
   assert.match((await more('en')).buttons[0].url, /^https:\/\/getplaintext\.org\/\?utm_source=voicy&.*utm_campaign=more1-a/)
