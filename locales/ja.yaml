@@ -1,0 +1,108 @@
+files_false: "📁 このチャットの音声ファイルは無視されます。"
+files_true: "📁 このチャットの対応音声ファイルをテキストに変換します。"
+help: |
+  😎 *Voicy* は音声メッセージと音声ファイル（.ogg、.flac、.wav、.mp3）をテキストに変換します。
+
+  個別チャットで音声メッセージを送るか、Voicy をグループに追加してください。グループでは、すべての音声メッセージをテキストに変換することも、誰かがメッセージに /transcribe と返信するまで待つこともできます。
+
+  /start — Voicy を開始
+  /help — このメッセージを表示
+  /id — チャットとユーザーの ID を表示
+  /language — ボットの表示言語を変更
+  /donate — このチャットで文字起こしを有効化
+  /files — 音声ファイルの変換をオン／オフ
+  /silent — 追加のステータスメッセージをオン／オフ
+  /lock — コマンドをグループ管理者に限定
+  /transcribe\_all — このグループのすべての音声メッセージをテキストに変換
+  /transcribe — 返信先の音声メッセージや音声ファイルをテキストに変換
+  /privacy — プライバシーポリシーを開く
+  /promos — このグループで Voicy の作者の他のボットのボタンをオン／オフ
+  /more — Voicy の作者による他のプロジェクト（ボットとの個別チャットのみ）
+
+  Voicy は現在、ワーカーを使ってメッセージをテキストに変換しています。Voicy はオープンソースです： https://github.com/backmeupplz/voicy
+error_group: "😅 このコマンドはグループチャットでのみ使えます。"
+privacy_promos: "グループでは、文字起こしの下に同じ作者の別のボットへのボタンが 1 つ追加されることがあります。ボットは、文字起こしの言葉とボットのテーマ（動画のダウンロードなど）を照合して選ばれます。照合はメモリ上でのみ行われ、そのためにテキストが保存されたりログに記録されたりすることはありません。表示されるのは 1 グループにつき最大で週 1 回です。グループ管理者は /promos off でオフにできます。"
+promos_status_on: "📣 このグループでは、文字起こしの内容が同じ作者の別のボットのテーマに関係する場合、その下にそのボットのボタンが追加されることがあります（最大で週 1 回）。グループ管理者は /promos off でオフにできます。"
+promos_status_off: "🔕 このグループでは他のボットのボタンはオフになっています。グループ管理者は /promos on で再びオンにできます。"
+promos_off: "🔕 設定しました。このグループに他のボットのボタンは追加されません。"
+promos_on: "📣 設定しました。文字起こしの下に同じ作者の別のボットのボタンが再び追加されるようになります（最大で週 1 回）。"
+promos_admins_only: "👮 この設定を変更できるのはグループ管理者だけです。"
+promos_error: "😥 設定を保存できませんでした。しばらくしてからもう一度お試しください。"
+lock_true: "🔑 今後、Voicy はグループ管理者のコマンドだけを受け付けます。"
+lock_false: "🔑 今後、Voicy はこのチャットの全員のコマンドを受け付けます。"
+silent_true: "😶 サイレントモードがオンになりました。完成したテキストだけを送信します。"
+silent_false: "😏 サイレントモードがオフになりました。変換中はステータスメッセージを送信します。"
+start: |
+  👋 こんにちは。*Voicy* は音声メッセージと音声ファイル（.ogg、.flac、.wav、.mp3）をテキストに変換します。
+
+  音声メッセージを送ると、Voicy がテキストに変換します。ボットの表示言語を変更するには /language を使ってください。
+
+  Voicy はオープンソースです： https://github.com/backmeupplz/voicy
+language: "👋 ボットの表示言語を選んでください。"
+language_success: "👍 このチャットのボットのメッセージは *${language}* で表示されます。"
+error_file_too_large: "_👮 100 MB を超えるファイルには対応していません。_"
+sunsetting: |
+  *このチャットで文字起こしを続けるには、1 回限りの寄付が必要です。*
+
+  寄付は、音声をテキストに変換するための計算コストに充てられます。有効にしたいチャットで /donate を送信してください。
+golden_borodutch_subscription_required: '👮 @golden\_borodutch に登録すると、Voicy の文字起こしを 50 回まで無料で使えます。または、/donate でこのチャットの文字起こしを有効にしてください。'
+golden_borodutch_free_transcriptions_exhausted: '👮 @golden\_borodutch の無料文字起こし 50 回分をすべて使い切りました。/donate でこのチャットの文字起こしを有効にしてください。'
+golden_borodutch_membership_check_failed: '👮 このユーザーが @golden\_borodutch に登録しているか確認できませんでした。確認するには、ボットがチャンネルの登録者を参照できる必要があります。しばらくしてからもう一度試すか、/donate でこのチャットを有効にしてください。'
+already_paid: 'このチャットの文字起こしはすでに有効です。ありがとうございます。'
+stripe_activation_confirmed: 'このチャットで Voicy が有効になりました。プライベートなローカル文字起こしへのご支援、ありがとうございます。'
+telegram_stars_activation_confirmed: 'このチャットで Voicy が有効になりました。Telegram Stars でのご寄付、ありがとうございます。'
+telegram_stars_invoice_title: 'Voicy のチャット有効化'
+telegram_stars_invoice_description: 'このチャットでプライベートなローカル文字起こしを有効にするための、1 回限りの Telegram Stars での寄付です。'
+telegram_stars_invoice_label: 'Voicy の有効化：${amount}'
+telegram_stars_button: '${amount} を支払う'
+pay: |
+  Voicy は自前のローカル環境で音声をテキストに変換しています。文字起こしのプライバシーが守られ、音声が第三者の文字起こし API に送られることはありません。
+
+  ローカル環境の運用には費用がかかります。1 回限りの寄付でこのチャットの Voicy が有効になり、計算能力の増強にも役立ちます。
+
+  寄付はユーザーごとではなく、チャットごとです。Voicy との個別チャットで寄付すると、その個別チャットで Voicy が有効になります。グループで有効にするには、そのグループ内で /donate を送信してください。
+
+  下から Telegram Stars の金額を選んでください。Stripe での支払いも引き続き利用できます。<code>/donate 15.69</code> のように送信すると、$6.99 以上の好きな金額を支払えます。また、$6.99 相当以上のトークンを <code>borodutch.eth</code> に送り、その取引情報を @borodutch に送っていただいても構いません。
+pay_custom: |
+  <b>${amount}</b> を寄付すると、このチャットの文字起こしが有効になります。
+
+  有効になるのはこのチャットだけです。
+pay_amount_too_low: |
+  寄付の最低額は <b>${amount}</b> です。
+
+  <code>/donate ${amount}</code> を送信するか、/donate で金額を選んでください。
+pay_button: '${amount} を寄付'
+transcribe_all_true: '今後、このチャットの*すべての音声メッセージをテキストに変換*します。'
+transcribe_all_false: '今後、このチャットの*新しい音声メッセージは無視*されます。変換するには、メッセージに /transcribe と返信してください。'
+reply_to_voice: '音声メッセージ、ビデオメッセージ、または対応する音声ファイルに /transcribe と返信してください。'
+guest_reply_to_media: '音声メッセージ、ビデオメッセージ、または対応する音声・動画ファイルに @voicybot と返信すると、テキストに変換します。'
+error_queue: "_👮 このメッセージの変換を開始できませんでした。しばらくしてからもう一度お試しください。_"
+error_donation_checkout: "_👮 寄付ページを作成できませんでした。しばらくしてからもう一度お試しください。_"
+error_transcription_queue_full: "_👮 このチャットには変換待ちの音声メッセージが多すぎます。現在のメッセージの処理が終わってから、もう一度お試しください。_"
+banned: '利用が禁止されています。支払いに関する不正が原因と思われます。誤りの場合は @borodutch までご連絡ください。'
+progress_processing: 'テキストに変換しています...'
+progress_retrying: 'テキストに変換できませんでした。再試行しています...'
+progress_failed: 'テキストに変換できませんでした。しばらくしてからもう一度お試しください。'
+progress_partial: 'テキストに変換しています...'
+progress_partial_footer: 'これは途中のテキストです。最終的なテキストは変わることがあります。'
+completed_empty: '完了しましたが、テキストは検出されませんでした。'
+guest_result_truncated: '文字起こしが Guest Mode の 1 回の返信に収まりません。全文を受け取るには、Voicy をチャットに追加するか、ボットに直接音声を送ってください。'
+command_start: "Voicy を開始"
+command_help: "ヘルプを表示"
+command_id: "チャットとユーザーの ID を表示"
+command_language: "表示言語を変更"
+command_donate: "音声のテキスト変換を支援"
+command_files: "音声ファイルの変換をオン／オフ"
+command_silent: "ステータスメッセージをオン／オフ"
+command_lock: "コマンドをグループ管理者に限定"
+command_transcribe_all: "すべての音声メッセージをテキストに変換"
+command_transcribe: "返信先のメッセージをテキストに変換"
+command_privacy: "プライバシーポリシーを開く"
+command_promos: "作者の他のボットのボタンをオン／オフ"
+command_more: "作者の他のプロジェクト（個別チャット）"
+bot_intro: "😎 Voicy は、音声メッセージとビデオメッセージを自前の GPU 上の Whisper でテキストに変換します。個別チャットでもグループでも使えます。"
+bot_commands: "音声・動画ファイルも変換するには /files を、表示言語を変更するには /language を送信してください。"
+bot_donation: "各チャットは 1 回の寄付で有効になります：/donate"
+bot_source: "オープンソース： ${url}"
+bot_support: "サポート：${contact}"
+bot_short_description: "音声メッセージ、ビデオメッセージ、音声・動画ファイルを Whisper でテキストに変換。個別チャットでもグループでも使えます。"

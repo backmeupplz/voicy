@@ -12,6 +12,10 @@ const {
 } = require('../dist/helpers/language/uiLanguages')
 const languageKeyboard =
   require('../dist/helpers/language/languageKeyboard').default
+const configureBotCommands =
+  require('../dist/helpers/configureBotCommands').default
+const i18n = require('../dist/helpers/i18n').default
+const { publicBotCommands } = require('../dist/helpers/botCommands')
 const telegramAllowedUpdates =
   require('../dist/helpers/telegramAllowedUpdates').default
 
@@ -23,6 +27,23 @@ const languageCases = [
   ['ru', 'Русский'],
   ['uk', 'Українська'],
   ['tr', 'Türkçe'],
+  ['fr', 'Français'],
+  ['it', 'Italiano'],
+  ['nl', 'Nederlands'],
+  ['pl', 'Polski'],
+  ['sv', 'Svenska'],
+  ['ar', 'العربية'],
+  ['fa', 'فارسی'],
+  ['hi', 'हिन्दी'],
+  ['uz', 'Oʻzbekcha'],
+  ['id', 'Bahasa Indonesia'],
+  ['ms', 'Bahasa Melayu'],
+  ['vi', 'Tiếng Việt'],
+  ['th', 'ไทย'],
+  ['ja', '日本語'],
+  ['ko', '한국어'],
+  ['zh-hans', '简体中文'],
+  ['zh-hant', '繁體中文'],
 ]
 
 function createContext({
@@ -96,7 +117,11 @@ async function provesManualLanguageSurvivesStart() {
     [
       'reply',
       'ru:start:',
-      { disable_web_page_preview: true, parse_mode: 'Markdown' },
+      {
+        link_preview_options: { is_disabled: true },
+        parse_mode: 'Markdown',
+        reply_markup: undefined,
+      },
     ],
   ])
 }
@@ -124,7 +149,9 @@ function provesLanguageRegistryContainsExpectedLabels() {
 
   for (const [code, name] of languageCases) {
     assert.equal(findUiLanguage(code).name, name)
-    assert.equal(findUiLanguage(name).code, code)
+    // The real i18n has this locale's own file, not the English fallback
+    assert.equal(i18n.missingKeys(code).length, 0)
+    assert.equal(i18n.createContext(code).locale(), code)
   }
 }
 
@@ -134,13 +161,82 @@ function provesTelegramLanguageCodesInitializeSupportedChats() {
   assert.equal(uiLanguageForTelegramCode('pt-BR').code, 'pt')
   assert.equal(uiLanguageForTelegramCode('uk').code, 'uk')
   assert.equal(uiLanguageForTelegramCode('tr').code, 'tr')
-  assert.equal(uiLanguageForTelegramCode('fr').code, 'en')
+  for (const [code] of languageCases) {
+    assert.equal(uiLanguageForTelegramCode(code).code, code)
+  }
+  for (const code of ['zh', 'zh-CN', 'zh-hans', 'zh-Hans-HK', 'zh-hans-raw']) {
+    assert.equal(uiLanguageForTelegramCode(code).code, 'zh-hans', code)
+  }
+  for (const code of ['zh-TW', 'zh-HK', 'zh-Hant', 'zh-hant-tw']) {
+    assert.equal(uiLanguageForTelegramCode(code).code, 'zh-hant', code)
+  }
+  for (const code of ['cs', 'fil', '', undefined]) {
+    assert.equal(uiLanguageForTelegramCode(code).code, 'en', code)
+  }
 }
 
-function provesRenderingLanguageKeyboardKeepsEnglishFallback() {
-  languageKeyboard(true)
+function provesKeyboardOffersEveryLanguageOnce() {
+  const rows = languageKeyboard(true).inline_keyboard
+  assert(rows.every((row) => row.length === 2))
+  assert.deepEqual(
+    rows
+      .flat()
+      .map((button) => [button.callback_data, button.text])
+      .sort(),
+    languageCases.map(([code, name]) => [`li~1~${code}`, name]).sort()
+  )
+  assert.equal(uiLanguageForTelegramCode('cs').code, 'en')
+}
 
-  assert.equal(uiLanguageForTelegramCode('fr').code, 'en')
+async function provesCommandMenusSyncPerLanguage() {
+  const menus = {}
+  const sets = []
+  const api = {
+    getMyCommands: async ({ language_code = 'default' }) =>
+      menus[language_code] || [],
+    setMyCommands: async (commands, { language_code = 'default' }) => {
+      if (language_code === 'es') {
+        throw new Error('Too Many Requests')
+      }
+      sets.push(language_code)
+      menus[language_code] = commands
+    },
+  }
+  const errors = []
+  const originalError = console.error
+  console.error = (...args) => errors.push(args)
+  try {
+    await configureBotCommands(api)
+  } finally {
+    console.error = originalError
+  }
+  // One failing language doesn't stop the others; zh is one menu
+  assert.equal(errors.length, 1)
+  assert.deepEqual(
+    [...sets, 'es'].sort(),
+    [
+      'default',
+      'zh',
+      ...languageCases
+        .map(([code]) => code)
+        .filter((code) => code.length === 2 && code !== 'en'),
+    ].sort()
+  )
+  assert.equal(menus.default[0].description, 'Start Voicy')
+  assert.equal(menus.zh[0].description, '启动 Voicy')
+
+  // A restart with nothing changed only reads
+  menus.es = i18nMenu('es')
+  sets.length = 0
+  await configureBotCommands(api)
+  assert.deepEqual(sets, [])
+}
+
+function i18nMenu(locale) {
+  return publicBotCommands.map((command) => ({
+    command,
+    description: i18n.t(locale, `command_${command}`),
+  }))
 }
 
 async function provesTelegramLanguageStillInitializesUnselectedChats() {
@@ -158,7 +254,11 @@ async function provesTelegramLanguageStillInitializesUnselectedChats() {
   assert.deepEqual(calls[1], [
     'reply',
     'ru:start:',
-    { disable_web_page_preview: true, parse_mode: 'Markdown' },
+    {
+      link_preview_options: { is_disabled: true },
+      parse_mode: 'Markdown',
+      reply_markup: undefined,
+    },
   ])
 }
 
@@ -198,7 +298,8 @@ Promise.resolve()
   .then(provesRuntimePollsForCallbackQueries)
   .then(provesLanguageRegistryContainsExpectedLabels)
   .then(provesTelegramLanguageCodesInitializeSupportedChats)
-  .then(provesRenderingLanguageKeyboardKeepsEnglishFallback)
+  .then(provesKeyboardOffersEveryLanguageOnce)
+  .then(provesCommandMenusSyncPerLanguage)
   .then(provesEverySupportedLanguageCanBeSelected)
   .then(provesManualLanguageSurvivesStart)
   .then(provesTelegramLanguageStillInitializesUnselectedChats)

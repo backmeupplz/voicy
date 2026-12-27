@@ -1,0 +1,108 @@
+files_false: "📁 Voicy ignorerà i file audio in questa chat."
+files_true: "📁 Voicy trasformerà in testo i file audio supportati di questa chat."
+help: |
+  😎 *Voicy* trasforma i messaggi vocali e i file audio (.ogg, .flac, .wav, .mp3) in testo.
+
+  Invia un messaggio vocale in una chat privata o aggiungi Voicy a un gruppo. Nei gruppi Voicy può trasformare in testo ogni messaggio vocale oppure aspettare che qualcuno risponda a un messaggio con /transcribe.
+
+  /start — avvia Voicy
+  /help — mostra questo messaggio
+  /id — mostra gli ID della chat e dell'utente
+  /language — cambia la lingua dell'interfaccia del bot
+  /donate — attiva la trascrizione vocale per questa chat
+  /files — attiva o disattiva i file audio
+  /silent — attiva o disattiva i messaggi di stato aggiuntivi
+  /lock — riserva i comandi agli amministratori del gruppo
+  /transcribe\_all — trasforma in testo ogni messaggio vocale di questo gruppo
+  /transcribe — trasforma in testo il messaggio vocale o audio a cui rispondi
+  /privacy — apri l'informativa sulla privacy
+  /promos — attiva o disattiva i pulsanti dei nostri altri bot in questo gruppo
+  /more — altri progetti del creatore di Voicy, in chat privata con il bot
+
+  Voicy ora usa dei worker per trasformare i messaggi in testo. Voicy è open source: https://github.com/backmeupplz/voicy.
+error_group: "😅 Questo comando funziona solo nei gruppi."
+privacy_promos: "Nei gruppi Voicy può aggiungere sotto una trascrizione un pulsante che porta a un altro bot dello stesso creatore, scelto confrontando le parole di quella trascrizione con l'argomento del bot (per esempio, scaricare un video). Per farlo il testo viene confrontato solo in memoria e non viene mai salvato né registrato nei log, e succede al massimo una volta alla settimana per gruppo. Gli amministratori del gruppo possono disattivare questa funzione con /promos off."
+promos_status_on: "📣 In questo gruppo Voicy può aggiungere sotto una trascrizione un pulsante per un altro bot dello stesso creatore, al massimo una volta alla settimana, quando la trascrizione riguarda l'argomento di quel bot. Gli amministratori del gruppo possono disattivare questa funzione con /promos off."
+promos_status_off: "🔕 I pulsanti per altri bot sono disattivati in questo gruppo. Gli amministratori del gruppo possono riattivarli con /promos on."
+promos_off: "🔕 Fatto: Voicy non aggiungerà pulsanti per altri bot in questo gruppo."
+promos_on: "📣 Fatto: Voicy può di nuovo aggiungere sotto una trascrizione un pulsante per un altro bot dello stesso creatore, al massimo una volta alla settimana."
+promos_admins_only: "👮 Solo gli amministratori del gruppo possono cambiare questa impostazione."
+promos_error: "😥 Voicy non è riuscito a salvare l'impostazione. Riprova più tardi."
+lock_true: "🔑 Ora Voicy accetterà comandi solo dagli amministratori del gruppo."
+lock_false: "🔑 Ora Voicy accetterà comandi da chiunque in questa chat."
+silent_true: "😶 La modalità silenziosa è attiva. Voicy invierà solo il testo finale."
+silent_false: "😏 La modalità silenziosa è disattivata. Voicy invierà messaggi di stato mentre trasforma l'audio in testo."
+start: |
+  👋 Ciao. *Voicy* trasforma i messaggi vocali e i file audio (.ogg, .flac, .wav, .mp3) in testo.
+
+  Invia un messaggio vocale e Voicy lo trasformerà in testo. Usa /language per cambiare la lingua dell'interfaccia del bot.
+
+  Voicy è open source: https://github.com/backmeupplz/voicy.
+language: "👋 Scegli la lingua dell'interfaccia del bot."
+language_success: "👍 Ora Voicy userà *${language}* per i messaggi del bot in questa chat."
+error_file_too_large: "_👮 Voicy non supporta file di oltre 100 MB._"
+sunsetting: |
+  *Voicy ha bisogno di una donazione una tantum per continuare a trascrivere in questa chat.*
+
+  Le donazioni coprono la potenza di calcolo usata per trasformare la voce in testo. Invia /donate nella chat che vuoi attivare.
+golden_borodutch_subscription_required: '👮 Iscriviti a @golden\_borodutch per usare fino a 50 trascrizioni Voicy gratuite, oppure usa /donate per attivare la trascrizione in questa chat.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Hai usato tutte le 50 trascrizioni Voicy gratuite offerte da @golden\_borodutch. Usa /donate per attivare la trascrizione in questa chat.'
+golden_borodutch_membership_check_failed: "👮 Voicy non è riuscito a verificare l'iscrizione di questo utente a @golden\\_borodutch. Il bot deve poter leggere gli iscritti di quel canale; riprova più tardi o usa /donate per attivare questa chat."
+already_paid: 'La trascrizione vocale è già attiva in questa chat. Grazie.'
+stripe_activation_confirmed: 'Voicy ora è attivo in questa chat. Grazie per il tuo sostegno alla trascrizione locale e privata.'
+telegram_stars_activation_confirmed: 'Voicy ora è attivo in questa chat. Grazie per la donazione in Telegram Stars.'
+telegram_stars_invoice_title: 'Attivazione di Voicy'
+telegram_stars_invoice_description: 'Donazione una tantum in Telegram Stars per attivare la trascrizione locale e privata in questa chat.'
+telegram_stars_invoice_label: 'Attivazione di Voicy: ${amount}'
+telegram_stars_button: 'Paga ${amount}'
+pay: |
+  Voicy trasforma l'audio in testo sui propri computer. Così la trascrizione resta privata e il tuo audio non viene inviato ad API di trascrizione di terze parti.
+
+  Far funzionare questi computer costa. Una donazione una tantum attiva Voicy in questa chat e ci aiuta ad aumentare la capacità di calcolo.
+
+  Le donazioni valgono per la chat, non per l'utente. Se doni nei messaggi privati con Voicy, attivi Voicy nella tua chat privata. Se vuoi attivare un gruppo, invia /donate in quel gruppo.
+
+  Scegli un importo in Telegram Stars qui sotto. Puoi ancora pagare con Stripe: invia <code>/donate 15.69</code> per pagare l'importo che preferisci, con un minimo di $6.99. Puoi anche inviare token per un valore di almeno $6.99 a <code>borodutch.eth</code> e mandare la transazione a @borodutch.
+pay_custom: |
+  Dona <b>${amount}</b> per attivare la trascrizione vocale in questa chat.
+
+  Verrà attivata solo questa chat.
+pay_amount_too_low: |
+  La donazione minima è di <b>${amount}</b>.
+
+  Invia <code>/donate ${amount}</code> o scegli un importo con /donate.
+pay_button: 'Dona ${amount}'
+transcribe_all_true: 'Ora Voicy *trasformerà ogni messaggio vocale* di questa chat in testo.'
+transcribe_all_false: 'Ora Voicy *ignorerà i nuovi messaggi vocali* in questa chat, a meno che qualcuno non risponda a uno di essi con /transcribe.'
+reply_to_voice: 'Rispondi a un messaggio vocale, a un videomessaggio o a un file audio supportato, poi invia /transcribe.'
+guest_reply_to_media: 'Per trasformare in testo un messaggio vocale, un videomessaggio o un file audio/video supportato, rispondi al messaggio con @voicybot.'
+error_queue: "_👮 Voicy non è riuscito ad avviare la trascrizione di questo messaggio. Riprova più tardi._"
+error_donation_checkout: "_👮 Voicy non è riuscito a creare la pagina per la donazione. Riprova più tardi._"
+error_transcription_queue_full: "_👮 In questa chat ci sono già troppi messaggi audio in attesa di essere trasformati in testo. Riprova quando quelli attuali saranno pronti._"
+banned: 'Sei stato bloccato, molto probabilmente per una frode nei pagamenti. Contatta @borodutch se si tratta di un errore.'
+progress_processing: 'Trascrizione in corso...'
+progress_retrying: 'Non è stato possibile trasformarlo in testo; nuovo tentativo in corso...'
+progress_failed: 'Non è stato possibile trasformarlo in testo. Riprova più tardi.'
+progress_partial: 'Trascrizione in corso...'
+progress_partial_footer: 'Testo provvisorio; quello finale può ancora cambiare.'
+completed_empty: 'Fatto, ma non è stato rilevato alcun testo.'
+guest_result_truncated: 'La trascrizione è più lunga di una singola risposta in Guest Mode. Aggiungi Voicy alla chat o scrivigli direttamente per avere il testo completo.'
+command_start: "Avvia Voicy"
+command_help: "Mostra la guida"
+command_id: "Mostra gli ID della chat e dell'utente"
+command_language: "Cambia la lingua dell'interfaccia"
+command_donate: "Aiuta a trasformare la voce in testo"
+command_files: "Attiva o disattiva i file audio"
+command_silent: "Attiva o disattiva i messaggi di stato"
+command_lock: "Riserva i comandi agli amministratori"
+command_transcribe_all: "Trasforma in testo ogni messaggio vocale"
+command_transcribe: "Trasforma in testo il messaggio a cui rispondi"
+command_privacy: "Apri l'informativa sulla privacy"
+command_promos: "Pulsanti dei nostri altri bot: on/off"
+command_more: "Altri progetti del creatore (chat privata)"
+bot_intro: "😎 Voicy trasforma i messaggi vocali e i videomessaggi in testo con Whisper sulle proprie GPU, nelle chat private e nei gruppi."
+bot_commands: "Invia /files per trasformare in testo anche i file audio e video, e /language per cambiare la lingua dell'interfaccia."
+bot_donation: "Ogni chat si attiva una sola volta con una donazione: /donate."
+bot_source: "Open source: ${url}"
+bot_support: "Assistenza: ${contact}"
+bot_short_description: "Trasforma messaggi vocali, videomessaggi, file audio e video in testo con Whisper, in chat private e gruppi."

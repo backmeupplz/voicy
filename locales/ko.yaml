@@ -1,0 +1,108 @@
+files_false: "📁 이제 Voicy가 이 채팅의 오디오 파일을 무시합니다."
+files_true: "📁 이제 Voicy가 이 채팅의 지원되는 오디오 파일을 텍스트로 변환합니다."
+help: |
+  😎 *Voicy* 봇은 음성 메시지와 오디오 파일(.ogg, .flac, .wav, .mp3)을 텍스트로 변환합니다.
+
+  개인 채팅에서 음성 메시지를 보내거나 Voicy를 그룹에 추가하세요. 그룹에서는 모든 음성 메시지를 텍스트로 변환할 수도 있고, 누군가 메시지에 /transcribe 명령어로 답장할 때까지 기다릴 수도 있습니다.
+
+  /start — Voicy 시작
+  /help — 이 메시지 보기
+  /id — 채팅 및 사용자 ID 보기
+  /language — 봇 인터페이스 언어 변경
+  /donate — 이 채팅에서 음성-텍스트 변환 활성화
+  /files — 오디오 파일 변환 켜기/끄기
+  /silent — 추가 상태 메시지 켜기/끄기
+  /lock — 그룹 관리자만 명령어를 쓰도록 제한
+  /transcribe\_all — 이 그룹의 모든 음성 메시지를 텍스트로 변환
+  /transcribe — 답장한 음성 또는 오디오 메시지를 텍스트로 변환
+  /privacy — 개인정보 처리방침 열기
+  /promos — 이 그룹에서 저희의 다른 봇 버튼 켜기/끄기
+  /more — Voicy 제작자의 다른 프로젝트 (봇과의 개인 채팅에서)
+
+  Voicy는 이제 워커를 사용해 메시지를 텍스트로 변환합니다. Voicy는 오픈 소스입니다: https://github.com/backmeupplz/voicy
+error_group: "😅 이 명령어는 그룹 채팅에서만 사용할 수 있습니다."
+privacy_promos: "그룹에서 Voicy는 변환된 텍스트 아래에 같은 제작자의 다른 봇으로 연결되는 버튼을 하나 추가할 수 있습니다. 어떤 봇인지는 변환된 텍스트의 단어를 봇의 주제(예: 동영상 다운로드)와 비교해 정합니다. 이때 텍스트는 메모리에서만 비교하며 저장하거나 로그에 남기지 않고, 버튼은 그룹당 최대 일주일에 한 번만 표시됩니다. 그룹 관리자는 /promos off 명령어로 끌 수 있습니다."
+promos_status_on: "📣 이 그룹에서는 변환된 텍스트가 같은 제작자의 다른 봇 주제와 관련이 있으면 Voicy가 그 아래에 해당 봇의 버튼을 최대 일주일에 한 번 추가할 수 있습니다. 그룹 관리자는 /promos off 명령어로 끌 수 있습니다."
+promos_status_off: "🔕 이 그룹에서는 다른 봇의 버튼이 꺼져 있습니다. 그룹 관리자는 /promos on 명령어로 다시 켤 수 있습니다."
+promos_off: "🔕 완료: Voicy가 이 그룹에 다른 봇의 버튼을 추가하지 않습니다."
+promos_on: "📣 완료: Voicy가 다시 변환된 텍스트 아래에 같은 제작자의 다른 봇 버튼을 최대 일주일에 한 번 추가할 수 있습니다."
+promos_admins_only: "👮 그룹 관리자만 이 설정을 바꿀 수 있습니다."
+promos_error: "😥 설정을 저장하지 못했습니다. 나중에 다시 시도해 주세요."
+lock_true: "🔑 이제 Voicy가 그룹 관리자의 명령어만 받습니다."
+lock_false: "🔑 이제 Voicy가 이 채팅의 모든 사람에게서 명령어를 받습니다."
+silent_true: "😶 조용한 모드가 켜졌습니다. Voicy가 최종 텍스트만 보냅니다."
+silent_false: "😏 조용한 모드가 꺼졌습니다. 오디오를 텍스트로 변환하는 동안 Voicy가 상태 메시지를 보냅니다."
+start: |
+  👋 안녕하세요. *Voicy* 봇은 음성 메시지와 오디오 파일(.ogg, .flac, .wav, .mp3)을 텍스트로 변환합니다.
+
+  음성 메시지를 보내면 Voicy가 텍스트로 변환해 드립니다. 봇 인터페이스 언어를 바꾸려면 /language 명령어를 사용하세요.
+
+  Voicy는 오픈 소스입니다: https://github.com/backmeupplz/voicy
+language: "👋 봇 인터페이스 언어를 선택하세요."
+language_success: "👍 이제 이 채팅의 봇 메시지 언어는 *${language}*입니다."
+error_file_too_large: "_👮 Voicy는 100 MB가 넘는 파일을 지원하지 않습니다._"
+sunsetting: |
+  *이 채팅에서 음성-텍스트 변환을 계속하려면 한 번의 후원이 필요합니다.*
+
+  후원금은 음성을 텍스트로 변환하는 데 드는 컴퓨팅 비용으로 쓰입니다. 활성화하려는 채팅에서 /donate 명령어를 보내세요.
+golden_borodutch_subscription_required: '👮 @golden\_borodutch 채널을 구독하면 Voicy 음성-텍스트 변환을 최대 50회 무료로 사용할 수 있습니다. 또는 /donate 명령어로 이 채팅의 음성-텍스트 변환을 활성화하세요.'
+golden_borodutch_free_transcriptions_exhausted: '👮 @golden\_borodutch 채널에서 제공하는 Voicy 무료 변환 50회를 모두 사용했습니다. /donate 명령어로 이 채팅의 음성-텍스트 변환을 활성화하세요.'
+golden_borodutch_membership_check_failed: '👮 이 사용자의 @golden\_borodutch 구독 여부를 확인하지 못했습니다. 봇이 해당 채널의 구독자를 볼 수 있어야 합니다. 나중에 다시 시도하거나 /donate 명령어로 이 채팅을 활성화하세요.'
+already_paid: '이 채팅에서는 음성-텍스트 변환이 이미 활성화되어 있습니다. 감사합니다.'
+stripe_activation_confirmed: '이제 이 채팅에서 Voicy가 활성화되었습니다. 비공개 로컬 음성-텍스트 변환을 후원해 주셔서 감사합니다.'
+telegram_stars_activation_confirmed: '이제 이 채팅에서 Voicy가 활성화되었습니다. Telegram Stars로 후원해 주셔서 감사합니다.'
+telegram_stars_invoice_title: 'Voicy 채팅 활성화'
+telegram_stars_invoice_description: '이 채팅에서 비공개 로컬 음성-텍스트 변환을 활성화하기 위한 일회성 Telegram Stars 후원입니다.'
+telegram_stars_invoice_label: 'Voicy 활성화: ${amount}'
+telegram_stars_button: '${amount} 결제'
+pay: |
+  Voicy는 자체 로컬 컴퓨터로 오디오를 텍스트로 변환합니다. 덕분에 변환 내용이 비공개로 유지되고, 오디오가 제3자의 음성-텍스트 변환 API로 전송되지 않습니다.
+
+  로컬 컴퓨터를 운영하려면 비용이 듭니다. 한 번 후원하면 이 채팅에서 Voicy가 활성화되고, 저희가 컴퓨팅 용량을 늘리는 데에도 도움이 됩니다.
+
+  후원은 사용자가 아니라 채팅 단위로 적용됩니다. Voicy와의 개인 채팅에서 후원하면 그 개인 채팅에서 Voicy가 활성화됩니다. 그룹을 활성화하려면 해당 그룹에서 /donate 명령어를 보내세요.
+
+  아래에서 Telegram Stars 금액을 선택하세요. Stripe 결제도 계속 이용할 수 있습니다. <code>/donate 15.69</code> 형식으로 보내면 $6.99 이상 원하는 금액을 결제할 수 있습니다. 또는 $6.99 이상의 토큰을 <code>borodutch.eth</code> 주소로 보내고 거래 내역을 @borodutch 에게 보내셔도 됩니다.
+pay_custom: |
+  <b>${amount}</b> 후원으로 이 채팅의 음성-텍스트 변환을 활성화하세요.
+
+  이 채팅만 활성화됩니다.
+pay_amount_too_low: |
+  최소 후원 금액은 <b>${amount}</b>입니다.
+
+  <code>/donate ${amount}</code> 명령어를 보내거나 /donate 명령어로 금액을 선택하세요.
+pay_button: '${amount} 후원'
+transcribe_all_true: '이제 Voicy가 이 채팅의 *모든 음성 메시지를 텍스트로 변환*합니다.'
+transcribe_all_false: '이제 Voicy가 이 채팅의 *새 음성 메시지를 무시*합니다. 누군가 음성 메시지에 /transcribe 명령어로 답장하면 그 메시지만 변환합니다.'
+reply_to_voice: '음성 메시지, 영상 메시지 또는 지원되는 오디오 파일에 /transcribe 명령어로 답장하세요.'
+guest_reply_to_media: '음성 메시지, 영상 메시지 또는 지원되는 오디오/동영상 파일에 @voicybot 이라고 답장하면 텍스트로 변환합니다.'
+error_queue: "_👮 해당 메시지의 텍스트 변환을 시작하지 못했습니다. 나중에 다시 시도해 주세요._"
+error_donation_checkout: "_👮 후원 페이지를 만들지 못했습니다. 나중에 다시 시도해 주세요._"
+error_transcription_queue_full: "_👮 이 채팅에는 텍스트 변환을 기다리는 오디오 메시지가 이미 너무 많습니다. 현재 메시지 처리가 끝난 뒤 다시 시도해 주세요._"
+banned: '차단된 상태입니다. 결제 사기가 원인일 가능성이 큽니다. 착오라면 @borodutch 에게 문의하세요.'
+progress_processing: '텍스트로 변환하는 중...'
+progress_retrying: '텍스트로 변환하지 못했습니다. 다시 시도하는 중...'
+progress_failed: '텍스트로 변환하지 못했습니다. 나중에 다시 시도해 주세요.'
+progress_partial: '텍스트로 변환하는 중...'
+progress_partial_footer: '임시 텍스트입니다. 최종 텍스트는 달라질 수 있습니다.'
+completed_empty: '완료했지만 텍스트가 감지되지 않았습니다.'
+guest_result_truncated: '변환된 텍스트가 Guest Mode 답장 하나에 담기에는 너무 깁니다. 전체 텍스트를 받으려면 Voicy를 채팅에 추가하거나 봇에게 직접 메시지를 보내세요.'
+command_start: "Voicy 시작"
+command_help: "도움말 보기"
+command_id: "채팅 및 사용자 ID 보기"
+command_language: "인터페이스 언어 변경"
+command_donate: "음성을 텍스트로 바꾸는 일 후원하기"
+command_files: "오디오 파일 변환 켜기/끄기"
+command_silent: "상태 메시지 켜기/끄기"
+command_lock: "그룹 관리자만 명령어 사용"
+command_transcribe_all: "모든 음성 메시지를 텍스트로 변환"
+command_transcribe: "답장한 메시지를 텍스트로 변환"
+command_privacy: "개인정보 처리방침 열기"
+command_promos: "저희의 다른 봇 버튼 켜기/끄기"
+command_more: "제작자의 다른 프로젝트 (개인 채팅)"
+bot_intro: "😎 Voicy는 자체 GPU에서 Whisper로 음성 메시지와 영상 메시지를 텍스트로 변환합니다. 개인 채팅과 그룹에서 모두 사용할 수 있습니다."
+bot_commands: "오디오와 동영상 파일도 변환하려면 /files, 인터페이스 언어를 바꾸려면 /language 명령어를 보내세요."
+bot_donation: "각 채팅은 한 번의 후원으로 활성화됩니다: /donate"
+bot_source: "오픈 소스: ${url}"
+bot_support: "지원: ${contact}"
+bot_short_description: "음성 메시지, 영상 메시지, 오디오 및 동영상 파일을 Whisper로 텍스트로 변환합니다. 개인 채팅과 그룹에서 사용할 수 있습니다."

@@ -32,4 +32,4 @@ jobs:
           bun run lint &
           for job in $(jobs -p); do wait $job || exit 1; done
       # tsc above emitted dist/: the cross-promo and broadcast proofs run on it
-      - run: node scripts/promo-start-proof.js && node scripts/promo-hook-proof.js && node scripts/promo-group-proof.js && node scripts/broadcast-proof.js && node scripts/worker-client-proof.js && node scripts/bot-description-proof.js
+      - run: node scripts/promo-start-proof.js && node scripts/promo-hook-proof.js && node scripts/promo-group-proof.js && node scripts/broadcast-proof.js && node scripts/worker-client-proof.js && node scripts/bot-description-proof.js && node scripts/audit-localizations.js && node scripts/audit-bot-commands.js && node scripts/language-selection-proof.js && node scripts/donation-formatting-proof.js && node scripts/telegram-markdown-proof.js && node scripts/start-help-preview-proof.js

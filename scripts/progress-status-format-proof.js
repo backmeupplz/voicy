@@ -74,7 +74,7 @@ assert.equal(
   'Ukrainian partial status should use localized status copy'
 )
 assert.equal(
-  transcriptionProgressStatusHtml('fr', 'progress_processing', () => 0),
+  transcriptionProgressStatusHtml('cs', 'progress_processing', () => 0),
   '<i>🪄 Turning into text...</i>',
   'unsupported status locale should fall back to English'
 )

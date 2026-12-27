@@ -1,39 +1,44 @@
+import { BotCommand } from '@grammyjs/types'
 import { publicBotCommands } from '@/helpers/botCommands'
-import bot from '@/helpers/bot'
+import { telegramLocales } from '@/helpers/language/uiLanguages'
+import i18n from '@/helpers/i18n'
 
-const commandLocales = [
-  { languageCode: undefined, descriptionKey: 'description' },
-  { languageCode: 'de', descriptionKey: 'germanDescription' },
-  { languageCode: 'es', descriptionKey: 'spanishDescription' },
-  { languageCode: 'pt', descriptionKey: 'portugueseDescription' },
-  { languageCode: 'ru', descriptionKey: 'russianDescription' },
-  { languageCode: 'uk', descriptionKey: 'ukrainianDescription' },
-  { languageCode: 'tr', descriptionKey: 'turkishDescription' },
-] as const
+type LanguageOption = { language_code?: string }
 
-function commandsForLocale(
-  descriptionKey: (typeof commandLocales)[number]['descriptionKey']
-) {
-  return publicBotCommands.map((definition) => ({
-    command: definition.command,
-    description: definition[descriptionKey],
-  }))
+export type CommandsApi = {
+  getMyCommands: (other: LanguageOption) => Promise<BotCommand[]>
+  setMyCommands: (
+    commands: BotCommand[],
+    other: LanguageOption
+  ) => Promise<unknown>
 }
 
-function setCommands({
-  languageCode,
-  descriptionKey,
-}: (typeof commandLocales)[number]) {
-  const commands = commandsForLocale(descriptionKey)
-  return languageCode
-    ? bot.api.setMyCommands(commands, { language_code: languageCode })
-    : bot.api.setMyCommands(commands)
-}
-
-export default async function configureBotCommands() {
-  try {
-    await Promise.all(commandLocales.map(setCommands))
-  } catch (error) {
-    console.error('Could not configure bot command menu', error)
+// One language at a time and only the menus Telegram has differently, so a
+// restart doesn't spend the rate limit. A failing language is logged and the
+// others still sync.
+export default async function configureBotCommands(api: CommandsApi) {
+  for (const { languageCode, locale } of telegramLocales) {
+    const language = languageCode ? { language_code: languageCode } : {}
+    const wanted = publicBotCommands.map((command) => ({
+      command,
+      description: i18n.t(locale, `command_${command}`),
+    }))
+    const same = (current: BotCommand[]) =>
+      current.length === wanted.length &&
+      wanted.every(
+        ({ command, description }, i) =>
+          current[i].command === command &&
+          current[i].description === description
+      )
+    try {
+      if (!same(await api.getMyCommands(language))) {
+        await api.setMyCommands(wanted, language)
+      }
+    } catch (error) {
+      console.error(
+        `Could not configure bot command menu (${languageCode || 'default'})`,
+        error
+      )
+    }
   }
 }

@@ -1,0 +1,108 @@
+files_false: "📁 Voicy akan mengabaikan file audio di chat ini."
+files_true: "📁 Voicy akan mengubah file audio yang didukung dari chat ini menjadi teks."
+help: |
+  😎 *Voicy* mengubah pesan suara dan file audio (.ogg, .flac, .wav, .mp3) menjadi teks.
+
+  Kirim pesan suara di chat pribadi, atau tambahkan Voicy ke grup. Di grup, Voicy bisa mengubah setiap pesan suara menjadi teks atau menunggu sampai seseorang membalas pesan dengan /transcribe.
+
+  /start — mulai Voicy
+  /help — tampilkan pesan ini
+  /id — tampilkan ID chat dan pengguna
+  /language — ganti bahasa antarmuka bot
+  /donate — aktifkan transkripsi suara untuk chat ini
+  /files — aktifkan atau nonaktifkan file audio
+  /silent — aktifkan atau nonaktifkan pesan status tambahan
+  /lock — batasi perintah hanya untuk admin grup
+  /transcribe\_all — ubah setiap pesan suara di grup ini menjadi teks
+  /transcribe — ubah pesan suara atau audio yang Anda balas menjadi teks
+  /privacy — buka kebijakan privasi
+  /promos — aktifkan atau nonaktifkan tombol bot kami yang lain di grup ini
+  /more — karya lain dari pembuat Voicy, di chat pribadi dengan bot
+
+  Voicy kini menggunakan worker untuk mengubah pesan menjadi teks. Voicy bersifat open source: https://github.com/backmeupplz/voicy.
+error_group: "😅 Perintah ini hanya berfungsi di chat grup."
+privacy_promos: "Di grup, Voicy dapat menambahkan satu tombol di bawah transkripsi yang mengarah ke bot lain dari pembuat yang sama. Bot itu dipilih dengan mencocokkan kata-kata dalam transkripsi dengan topik bot (misalnya, mengunduh video). Untuk ini, teks hanya dicocokkan di memori dan tidak pernah disimpan atau dicatat dalam log, dan hal ini terjadi paling banyak sekali seminggu per grup. Admin grup dapat menonaktifkannya dengan /promos off."
+promos_status_on: "📣 Voicy dapat menambahkan satu tombol untuk bot lain dari pembuat yang sama di bawah transkripsi di grup ini, paling banyak sekali seminggu, jika transkripsi membahas topik bot tersebut. Admin grup dapat menonaktifkannya dengan /promos off."
+promos_status_off: "🔕 Tombol untuk bot lain nonaktif di grup ini. Admin grup dapat mengaktifkannya lagi dengan /promos on."
+promos_off: "🔕 Selesai: Voicy tidak akan menambahkan tombol untuk bot lain di grup ini."
+promos_on: "📣 Selesai: Voicy dapat kembali menambahkan tombol untuk bot lain dari pembuat yang sama di bawah transkripsi, paling banyak sekali seminggu."
+promos_admins_only: "👮 Hanya admin grup yang dapat mengubah ini."
+promos_error: "😥 Voicy tidak dapat menyimpannya. Silakan coba lagi nanti."
+lock_true: "🔑 Voicy sekarang hanya menerima perintah dari admin grup."
+lock_false: "🔑 Voicy sekarang menerima perintah dari siapa pun di chat ini."
+silent_true: "😶 Mode senyap aktif. Voicy hanya akan mengirim teks akhir."
+silent_false: "😏 Mode senyap nonaktif. Voicy akan mengirim pesan status saat mengubah audio menjadi teks."
+start: |
+  👋 Halo. *Voicy* mengubah pesan suara dan file audio (.ogg, .flac, .wav, .mp3) menjadi teks.
+
+  Kirim pesan suara dan Voicy akan mengubahnya menjadi teks. Gunakan /language untuk mengganti bahasa antarmuka bot.
+
+  Voicy bersifat open source: https://github.com/backmeupplz/voicy.
+language: "👋 Pilih bahasa antarmuka bot."
+language_success: "👍 Voicy sekarang akan menggunakan *${language}* untuk pesan bot di chat ini."
+error_file_too_large: "_👮 Voicy tidak mendukung file yang lebih besar dari 100 MB._"
+sunsetting: |
+  *Voicy membutuhkan donasi satu kali untuk terus mentranskripsi di chat ini.*
+
+  Donasi menutup biaya komputasi untuk mengubah suara menjadi teks. Kirim /donate di chat yang ingin Anda aktifkan.
+golden_borodutch_subscription_required: '👮 Ikuti @golden\_borodutch untuk memakai hingga 50 transkripsi Voicy gratis, atau gunakan /donate untuk mengaktifkan transkripsi di chat ini.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Anda sudah memakai semua 50 transkripsi Voicy gratis dari @golden\_borodutch. Gunakan /donate untuk mengaktifkan transkripsi di chat ini.'
+golden_borodutch_membership_check_failed: '👮 Voicy tidak dapat memastikan bahwa pengguna ini mengikuti @golden\_borodutch. Bot harus bisa melihat pelanggan channel tersebut; coba lagi nanti atau gunakan /donate untuk mengaktifkan chat ini.'
+already_paid: 'Transkripsi suara sudah aktif untuk chat ini. Terima kasih.'
+stripe_activation_confirmed: 'Voicy sekarang aktif untuk chat ini. Terima kasih telah mendukung transkripsi lokal yang privat.'
+telegram_stars_activation_confirmed: 'Voicy sekarang aktif untuk chat ini. Terima kasih atas donasi Telegram Stars Anda.'
+telegram_stars_invoice_title: 'Aktivasi chat Voicy'
+telegram_stars_invoice_description: 'Donasi satu kali dengan Telegram Stars untuk mengaktifkan transkripsi lokal yang privat di chat ini.'
+telegram_stars_invoice_label: 'Aktivasi Voicy: ${amount}'
+telegram_stars_button: 'Bayar ${amount}'
+pay: |
+  Voicy mengubah audio menjadi teks dengan komputasi lokal. Dengan begitu transkripsi tetap privat dan audio Anda tidak dikirim ke API transkripsi pihak ketiga.
+
+  Menjalankan komputasi lokal membutuhkan biaya. Donasi satu kali mengaktifkan Voicy untuk chat ini dan membantu kami menambah kapasitas komputasi.
+
+  Donasi berlaku per chat, bukan per pengguna. Jika Anda berdonasi di chat pribadi dengan Voicy, Voicy akan aktif di chat pribadi Anda. Jika ingin mengaktifkan grup, kirim /donate di grup tersebut.
+
+  Pilih jumlah Telegram Stars di bawah. Pembayaran lewat Stripe juga masih tersedia: kirim <code>/donate 15.69</code> untuk membayar jumlah berapa pun dengan minimum $6.99. Anda juga bisa mengirim token senilai minimal $6.99 ke <code>borodutch.eth</code> lalu mengirimkan transaksinya ke @borodutch.
+pay_custom: |
+  Donasikan <b>${amount}</b> untuk mengaktifkan transkripsi suara di chat ini.
+
+  Hanya chat ini yang akan diaktifkan.
+pay_amount_too_low: |
+  Donasi minimum adalah <b>${amount}</b>.
+
+  Kirim <code>/donate ${amount}</code> atau pilih jumlah dengan /donate.
+pay_button: 'Donasi ${amount}'
+transcribe_all_true: 'Voicy sekarang akan *mengubah setiap pesan suara* di chat ini menjadi teks.'
+transcribe_all_false: 'Voicy sekarang akan *mengabaikan pesan suara baru* di chat ini, kecuali seseorang membalasnya dengan /transcribe.'
+reply_to_voice: 'Balas pesan suara, pesan video, atau file audio yang didukung, lalu kirim /transcribe.'
+guest_reply_to_media: 'Balas pesan suara, pesan video, atau file audio/video yang didukung dengan @voicybot untuk mengubahnya menjadi teks.'
+error_queue: "_👮 Voicy tidak dapat mulai mengubah pesan itu menjadi teks. Silakan coba lagi nanti._"
+error_donation_checkout: "_👮 Voicy tidak dapat membuat halaman donasi. Silakan coba lagi nanti._"
+error_transcription_queue_full: "_👮 Sudah terlalu banyak pesan audio di chat ini yang menunggu diubah menjadi teks. Silakan coba lagi setelah pesan-pesan yang ada selesai._"
+banned: 'Anda diblokir, kemungkinan besar karena penipuan pembayaran. Hubungi @borodutch jika ini sebuah kesalahan.'
+progress_processing: 'Mengubah menjadi teks...'
+progress_retrying: 'Tidak berhasil diubah menjadi teks; mencoba lagi...'
+progress_failed: 'Tidak berhasil diubah menjadi teks. Silakan coba lagi nanti.'
+progress_partial: 'Mengubah menjadi teks...'
+progress_partial_footer: 'Teks sementara; teks akhir masih bisa berubah.'
+completed_empty: 'Selesai, tetapi tidak ada teks yang terdeteksi.'
+guest_result_truncated: 'Transkripsi lebih panjang dari satu balasan Guest Mode. Tambahkan Voicy ke chat atau kirim pesan langsung ke bot untuk mendapatkan teks lengkapnya.'
+command_start: "Mulai Voicy"
+command_help: "Tampilkan bantuan"
+command_id: "Tampilkan ID chat dan pengguna"
+command_language: "Ganti bahasa antarmuka"
+command_donate: "Bantu mengubah suara menjadi teks"
+command_files: "Aktifkan/nonaktifkan file audio"
+command_silent: "Aktifkan/nonaktifkan pesan status"
+command_lock: "Batasi perintah untuk admin grup"
+command_transcribe_all: "Ubah setiap pesan suara menjadi teks"
+command_transcribe: "Ubah pesan yang dibalas menjadi teks"
+command_privacy: "Buka kebijakan privasi"
+command_promos: "Tombol bot kami yang lain: aktif/nonaktif"
+command_more: "Karya lain pembuatnya (chat pribadi)"
+bot_intro: "😎 Voicy mengubah pesan suara dan pesan video menjadi teks dengan Whisper di GPU milik sendiri, di chat pribadi dan di grup."
+bot_commands: "Kirim /files untuk mengubah file audio dan video juga menjadi teks, dan /language untuk mengganti bahasa antarmuka."
+bot_donation: "Setiap chat cukup diaktifkan sekali dengan donasi: /donate."
+bot_source: "Open source: ${url}"
+bot_support: "Dukungan: ${contact}"
+bot_short_description: "Mengubah pesan suara, pesan video, file audio dan video menjadi teks dengan Whisper, di chat pribadi dan grup."

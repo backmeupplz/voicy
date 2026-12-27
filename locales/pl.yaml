@@ -1,0 +1,108 @@
+files_false: "📁 Voicy będzie ignorować pliki audio na tym czacie."
+files_true: "📁 Voicy będzie zamieniać obsługiwane pliki audio z tego czatu na tekst."
+help: |
+  😎 *Voicy* zamienia wiadomości głosowe i pliki audio (.ogg, .flac, .wav, .mp3) na tekst.
+
+  Wyślij wiadomość głosową na czacie prywatnym albo dodaj Voicy do grupy. W grupach Voicy może zamieniać na tekst każdą wiadomość głosową albo czekać, aż ktoś odpowie na wiadomość poleceniem /transcribe.
+
+  /start — uruchom Voicy
+  /help — pokaż tę wiadomość
+  /id — pokaż ID czatu i użytkownika
+  /language — zmień język interfejsu bota
+  /donate — aktywuj transkrypcję głosu na tym czacie
+  /files — włącz lub wyłącz pliki audio
+  /silent — włącz lub wyłącz dodatkowe komunikaty o stanie
+  /lock — ogranicz polecenia do administratorów grupy
+  /transcribe\_all — zamieniaj na tekst każdą wiadomość głosową w tej grupie
+  /transcribe — zamień na tekst wiadomość głosową lub audio, na którą odpowiadasz
+  /privacy — otwórz politykę prywatności
+  /promos — włącz lub wyłącz przyciski naszych innych botów w tej grupie
+  /more — inne projekty twórcy Voicy, na czacie prywatnym z botem
+
+  Voicy korzysta teraz z workerów, żeby zamieniać wiadomości na tekst. Voicy ma otwarty kod źródłowy: https://github.com/backmeupplz/voicy.
+error_group: "😅 To polecenie działa tylko na czatach grupowych."
+privacy_promos: "W grupach Voicy może dodać pod transkrypcją jeden przycisk prowadzący do innego bota tego samego twórcy, wybranego przez porównanie słów tej transkrypcji z tematem bota (na przykład pobieranie filmu). Tekst jest w tym celu porównywany tylko w pamięci, nigdy nie jest zapisywany ani nie trafia do logów, a przycisk pojawia się najwyżej raz w tygodniu na grupę. Administratorzy grupy mogą to wyłączyć poleceniem /promos off."
+promos_status_on: "📣 Voicy może dodać w tej grupie pod transkrypcją jeden przycisk innego bota tego samego twórcy, najwyżej raz w tygodniu, gdy transkrypcja dotyczy tematu tego bota. Administratorzy grupy mogą to wyłączyć poleceniem /promos off."
+promos_status_off: "🔕 Przyciski innych botów są wyłączone w tej grupie. Administratorzy grupy mogą je ponownie włączyć poleceniem /promos on."
+promos_off: "🔕 Gotowe: Voicy nie będzie dodawać przycisków innych botów w tej grupie."
+promos_on: "📣 Gotowe: Voicy znów może dodać pod transkrypcją przycisk innego bota tego samego twórcy, najwyżej raz w tygodniu."
+promos_admins_only: "👮 Tylko administratorzy grupy mogą to zmienić."
+promos_error: "😥 Nie udało się tego zapisać. Spróbuj ponownie później."
+lock_true: "🔑 Voicy będzie teraz przyjmować polecenia tylko od administratorów grupy."
+lock_false: "🔑 Voicy będzie teraz przyjmować polecenia od wszystkich na tym czacie."
+silent_true: "😶 Tryb cichy jest włączony. Voicy będzie wysyłać tylko gotowy tekst."
+silent_false: "😏 Tryb cichy jest wyłączony. Voicy będzie wysyłać komunikaty o stanie podczas zamiany dźwięku na tekst."
+start: |
+  👋 Cześć. *Voicy* zamienia wiadomości głosowe i pliki audio (.ogg, .flac, .wav, .mp3) na tekst.
+
+  Wyślij wiadomość głosową, a Voicy zamieni ją na tekst. Użyj /language, żeby zmienić język interfejsu bota.
+
+  Voicy ma otwarty kod źródłowy: https://github.com/backmeupplz/voicy.
+language: "👋 Wybierz język interfejsu bota."
+language_success: "👍 Wiadomości bota na tym czacie będą teraz w języku: *${language}*."
+error_file_too_large: "_👮 Voicy nie obsługuje plików większych niż 100 MB._"
+sunsetting: |
+  *Voicy potrzebuje jednorazowej darowizny, żeby dalej transkrybować na tym czacie.*
+
+  Darowizny pokrywają koszt mocy obliczeniowej potrzebnej do zamiany głosu na tekst. Wyślij /donate na czacie, który chcesz aktywować.
+golden_borodutch_subscription_required: '👮 Zasubskrybuj @golden\_borodutch, żeby skorzystać z maksymalnie 50 darmowych transkrypcji Voicy, albo użyj /donate, żeby aktywować transkrypcję na tym czacie.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Wykorzystano wszystkie 50 darmowych transkrypcji Voicy od @golden\_borodutch. Użyj /donate, żeby aktywować transkrypcję na tym czacie.'
+golden_borodutch_membership_check_failed: '👮 Nie udało się potwierdzić, że ten użytkownik subskrybuje @golden\_borodutch. Bot musi mieć dostęp do listy subskrybentów tego kanału; spróbuj ponownie później albo użyj /donate, żeby aktywować ten czat.'
+already_paid: 'Transkrypcja głosu jest już aktywna na tym czacie. Dziękujemy.'
+stripe_activation_confirmed: 'Voicy jest teraz aktywny na tym czacie. Dziękujemy za wsparcie prywatnej, lokalnej transkrypcji.'
+telegram_stars_activation_confirmed: 'Voicy jest teraz aktywny na tym czacie. Dziękujemy za darowiznę w Telegram Stars.'
+telegram_stars_invoice_title: 'Aktywacja czatu w Voicy'
+telegram_stars_invoice_description: 'Jednorazowa darowizna w Telegram Stars, która aktywuje prywatną, lokalną transkrypcję na tym czacie.'
+telegram_stars_invoice_label: 'Aktywacja Voicy: ${amount}'
+telegram_stars_button: 'Zapłać ${amount}'
+pay: |
+  Voicy zamienia dźwięk na tekst na własnych komputerach. Dzięki temu transkrypcja pozostaje prywatna, a Twoje nagrania nie trafiają do zewnętrznych API do transkrypcji.
+
+  Utrzymanie tych komputerów kosztuje. Jednorazowa darowizna aktywuje Voicy na tym czacie i pomaga nam zwiększać moc obliczeniową.
+
+  Darowizna dotyczy czatu, a nie użytkownika. Jeśli wpłacisz ją w prywatnej rozmowie z Voicy, aktywujesz Voicy na swoim czacie prywatnym. Jeśli chcesz aktywować grupę, wyślij /donate w tej grupie.
+
+  Wybierz poniżej kwotę w Telegram Stars. Nadal można też zapłacić przez Stripe: wyślij <code>/donate 15.69</code>, żeby wpłacić dowolną kwotę, minimum $6.99. Możesz też wysłać tokeny o wartości co najmniej $6.99 na <code>borodutch.eth</code> i przesłać transakcję do @borodutch.
+pay_custom: |
+  Wpłać <b>${amount}</b>, żeby aktywować transkrypcję głosu na tym czacie.
+
+  Aktywowany zostanie tylko ten czat.
+pay_amount_too_low: |
+  Minimalna darowizna to <b>${amount}</b>.
+
+  Wyślij <code>/donate ${amount}</code> albo wybierz kwotę za pomocą /donate.
+pay_button: 'Wpłać ${amount}'
+transcribe_all_true: 'Voicy będzie teraz *zamieniać każdą wiadomość głosową* na tym czacie na tekst.'
+transcribe_all_false: 'Voicy będzie teraz *ignorować nowe wiadomości głosowe* na tym czacie, chyba że ktoś odpowie na jedną z nich poleceniem /transcribe.'
+reply_to_voice: 'Odpowiedz na wiadomość głosową, wiadomość wideo lub obsługiwany plik audio, wysyłając /transcribe.'
+guest_reply_to_media: 'Żeby zamienić na tekst wiadomość głosową, wiadomość wideo lub obsługiwany plik audio/wideo, odpowiedz na tę wiadomość, wpisując @voicybot.'
+error_queue: "_👮 Nie udało się rozpocząć zamiany tej wiadomości na tekst. Spróbuj ponownie później._"
+error_donation_checkout: "_👮 Nie udało się utworzyć strony darowizny. Spróbuj ponownie później._"
+error_transcription_queue_full: "_👮 Na tym czacie zbyt wiele wiadomości audio czeka już na zamianę na tekst. Spróbuj ponownie, gdy obecne będą gotowe._"
+banned: 'Zablokowano Cię, najprawdopodobniej z powodu oszustwa płatniczego. Jeśli to pomyłka, napisz do @borodutch.'
+progress_processing: 'Zamieniam na tekst...'
+progress_retrying: 'Nie udało się zamienić tego na tekst; próbuję ponownie...'
+progress_failed: 'Nie udało się zamienić tego na tekst. Spróbuj ponownie później.'
+progress_partial: 'Zamieniam na tekst...'
+progress_partial_footer: 'Wersja robocza; ostateczny tekst może się jeszcze zmienić.'
+completed_empty: 'Gotowe, ale nie wykryto żadnego tekstu.'
+guest_result_truncated: 'Transkrypcja jest dłuższa niż jedna odpowiedź w Guest Mode. Dodaj Voicy do czatu albo napisz do niego bezpośrednio, żeby otrzymać pełny tekst.'
+command_start: "Uruchom Voicy"
+command_help: "Pokaż pomoc"
+command_id: "Pokaż ID czatu i użytkownika"
+command_language: "Zmień język interfejsu"
+command_donate: "Pomóż zamieniać głos na tekst"
+command_files: "Włącz lub wyłącz pliki audio"
+command_silent: "Włącz lub wyłącz komunikaty o stanie"
+command_lock: "Ogranicz polecenia do administratorów"
+command_transcribe_all: "Zamieniaj każdą wiadomość głosową na tekst"
+command_transcribe: "Zamień na tekst wiadomość, na którą odpowiadasz"
+command_privacy: "Otwórz politykę prywatności"
+command_promos: "Przyciski naszych innych botów: wł./wył."
+command_more: "Inne projekty twórcy (czat prywatny)"
+bot_intro: "😎 Voicy zamienia wiadomości głosowe i wiadomości wideo na tekst za pomocą Whisper na własnych GPU, na czatach prywatnych i w grupach."
+bot_commands: "Wyślij /files, żeby zamieniać na tekst także pliki audio i wideo, a /language, żeby zmienić język interfejsu."
+bot_donation: "Każdy czat aktywuje się raz, darowizną: /donate."
+bot_source: "Otwarty kod: ${url}"
+bot_support: "Wsparcie: ${contact}"
+bot_short_description: "Zamienia wiadomości głosowe i wideo oraz pliki audio i wideo na tekst dzięki Whisper, prywatnie i w grupach."

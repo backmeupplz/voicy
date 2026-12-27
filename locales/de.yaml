@@ -87,3 +87,22 @@ progress_partial: 'Wird in Text umgewandelt...'
 progress_partial_footer: 'Entwurf; der endgültige Text kann sich noch ändern.'
 completed_empty: 'Fertig, aber es wurde kein Text erkannt.'
 guest_result_truncated: 'Das Transkript ist länger als eine Guest-Mode-Antwort. Füge Voicy zum Chat hinzu oder sende die Datei direkt an Voicy, um den ganzen Text zu erhalten.'
+command_start: "Voicy starten"
+command_help: "Hilfe anzeigen"
+command_id: "Chat- und Nutzer-IDs zeigen"
+command_language: "Sprache der Oberfläche ändern"
+command_donate: "Spracherkennung unterstützen"
+command_files: "Audiodateien umschalten"
+command_silent: "Statusmeldungen umschalten"
+command_lock: "Befehle auf Gruppenadmins beschränken"
+command_transcribe_all: "Alle Sprachnachrichten transkribieren"
+command_transcribe: "Beantwortete Nachricht transkribieren"
+command_privacy: "Datenschutzerklärung öffnen"
+command_promos: "Buttons für unsere anderen Bots: an/aus"
+command_more: "Mehr vom Entwickler (Privatchat)"
+bot_intro: "😎 Voicy wandelt Sprachnachrichten und Videonachrichten mit Whisper auf eigenen GPUs in Text um, in privaten Chats und in Gruppen."
+bot_commands: "Sende /files, damit auch Audio- und Videodateien in Text umgewandelt werden, und /language, um die Sprache der Oberfläche zu ändern."
+bot_donation: "Jeder Chat wird einmalig mit einer Spende aktiviert: /donate."
+bot_source: "Open Source: ${url}"
+bot_support: "Support: ${contact}"
+bot_short_description: "Wandelt Sprach- und Videonachrichten, Audio- und Videodateien mit Whisper in Text um, privat und in Gruppen."

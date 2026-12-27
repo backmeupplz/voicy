@@ -1,0 +1,108 @@
+files_false: "📁 Voicy negeert audiobestanden in deze chat."
+files_true: "📁 Voicy zet ondersteunde audiobestanden uit deze chat om in tekst."
+help: |
+  😎 *Voicy* zet spraakberichten en audiobestanden (.ogg, .flac, .wav, .mp3) om in tekst.
+
+  Stuur een spraakbericht in een privéchat of voeg Voicy toe aan een groep. In groepen kan Voicy elk spraakbericht omzetten in tekst of wachten tot iemand een bericht beantwoordt met /transcribe.
+
+  /start — Voicy starten
+  /help — dit bericht tonen
+  /id — chat- en gebruikers-ID's tonen
+  /language — de taal van de bot wijzigen
+  /donate — spraaktranscriptie voor deze chat activeren
+  /files — audiobestanden aan- of uitzetten
+  /silent — extra statusberichten aan- of uitzetten
+  /lock — opdrachten beperken tot groepsbeheerders
+  /transcribe\_all — elk spraakbericht in deze groep omzetten in tekst
+  /transcribe — het spraak- of audiobericht waarop je antwoordt omzetten in tekst
+  /privacy — het privacybeleid openen
+  /promos — knoppen voor onze andere bots in deze groep aan- of uitzetten
+  /more — meer van de maker van Voicy, in een privéchat met de bot
+
+  Voicy gebruikt nu workers om berichten om te zetten in tekst. Voicy is open source: https://github.com/backmeupplz/voicy.
+error_group: "😅 Deze opdracht werkt alleen in groepschats."
+privacy_promos: "In groepen kan Voicy onder een transcriptie één knop toevoegen naar een andere bot van dezelfde maker. Die wordt gekozen door de woorden van die transcriptie te vergelijken met het onderwerp van de bot (bijvoorbeeld een video downloaden). De tekst wordt hiervoor alleen in het geheugen vergeleken en nooit opgeslagen of gelogd, en het gebeurt hooguit één keer per week per groep. Groepsbeheerders kunnen dit uitzetten met /promos off."
+promos_status_on: "📣 Voicy kan in deze groep hooguit één keer per week onder een transcriptie een knop toevoegen voor een andere bot van dezelfde maker, als de transcriptie over het onderwerp van die bot gaat. Groepsbeheerders kunnen dit uitzetten met /promos off."
+promos_status_off: "🔕 Knoppen voor andere bots staan uit in deze groep. Groepsbeheerders kunnen ze weer aanzetten met /promos on."
+promos_off: "🔕 Klaar: Voicy voegt in deze groep geen knoppen voor andere bots meer toe."
+promos_on: "📣 Klaar: Voicy kan weer een knop voor een andere bot van dezelfde maker onder een transcriptie zetten, hooguit één keer per week."
+promos_admins_only: "👮 Alleen groepsbeheerders kunnen dit wijzigen."
+promos_error: "😥 Voicy kon dat niet opslaan. Probeer het later opnieuw."
+lock_true: "🔑 Voicy accepteert nu alleen nog opdrachten van groepsbeheerders."
+lock_false: "🔑 Voicy accepteert nu opdrachten van iedereen in deze chat."
+silent_true: "😶 De stille modus staat aan. Voicy stuurt alleen de definitieve tekst."
+silent_false: "😏 De stille modus staat uit. Voicy stuurt statusberichten terwijl audio wordt omgezet in tekst."
+start: |
+  👋 Hallo. *Voicy* zet spraakberichten en audiobestanden (.ogg, .flac, .wav, .mp3) om in tekst.
+
+  Stuur een spraakbericht en Voicy zet het om in tekst. Gebruik /language om de taal van de bot te wijzigen.
+
+  Voicy is open source: https://github.com/backmeupplz/voicy.
+language: "👋 Kies de taal van de bot."
+language_success: "👍 Voicy gebruikt voortaan *${language}* voor botberichten in deze chat."
+error_file_too_large: "_👮 Voicy ondersteunt geen bestanden groter dan 100 MB._"
+sunsetting: |
+  *Voicy heeft een eenmalige donatie nodig om in deze chat te blijven transcriberen.*
+
+  Donaties dekken de rekenkracht die nodig is om spraak om te zetten in tekst. Stuur /donate in de chat die je wilt activeren.
+golden_borodutch_subscription_required: '👮 Abonneer je op @golden\_borodutch voor maximaal 50 gratis Voicy-transcripties, of gebruik /donate om transcriptie voor deze chat te activeren.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Je hebt alle 50 gratis Voicy-transcripties van @golden\_borodutch gebruikt. Gebruik /donate om transcriptie voor deze chat te activeren.'
+golden_borodutch_membership_check_failed: '👮 Voicy kon niet controleren of deze gebruiker geabonneerd is op @golden\_borodutch. De bot moet de abonnees van dat kanaal kunnen zien; probeer het later opnieuw of gebruik /donate om deze chat te activeren.'
+already_paid: 'Spraaktranscriptie is al geactiveerd voor deze chat. Bedankt.'
+stripe_activation_confirmed: 'Voicy is nu geactiveerd voor deze chat. Bedankt dat je lokale privétranscriptie steunt.'
+telegram_stars_activation_confirmed: 'Voicy is nu geactiveerd voor deze chat. Bedankt voor je donatie in Telegram Stars.'
+telegram_stars_invoice_title: 'Voicy-chat activeren'
+telegram_stars_invoice_description: 'Eenmalige donatie in Telegram Stars om lokale privétranscriptie voor deze chat te activeren.'
+telegram_stars_invoice_label: 'Voicy-activering: ${amount}'
+telegram_stars_button: '${amount} betalen'
+pay: |
+  Voicy zet audio om in tekst met eigen, lokale rekenkracht. Zo blijft de transcriptie privé en wordt je audio niet naar transcriptie-API's van derden gestuurd.
+
+  Lokale rekenkracht kost geld. Met een eenmalige donatie activeer je Voicy voor deze chat en help je ons om meer rekencapaciteit toe te voegen.
+
+  Donaties gelden per chat, niet per gebruiker. Doneer je in een privéchat met Voicy, dan wordt Voicy in je privéchat geactiveerd. Wil je een groep activeren, stuur dan /donate in die groep.
+
+  Kies hieronder een bedrag in Telegram Stars. Betalen via Stripe kan ook nog: stuur <code>/donate 15.69</code> om een bedrag naar keuze te betalen, met een minimum van $6.99. Je kunt ook tokens ter waarde van minstens $6.99 naar <code>borodutch.eth</code> sturen en de transactie doorgeven aan @borodutch.
+pay_custom: |
+  Doneer <b>${amount}</b> om spraaktranscriptie voor deze chat te activeren.
+
+  Alleen deze chat wordt geactiveerd.
+pay_amount_too_low: |
+  De minimale donatie is <b>${amount}</b>.
+
+  Stuur <code>/donate ${amount}</code> of kies een bedrag met /donate.
+pay_button: '${amount} doneren'
+transcribe_all_true: 'Voicy zet nu *elk spraakbericht* in deze chat om in tekst.'
+transcribe_all_false: 'Voicy *negeert nu nieuwe spraakberichten* in deze chat, tenzij iemand er een beantwoordt met /transcribe.'
+reply_to_voice: 'Beantwoord een spraakbericht, videobericht of ondersteund audiobestand en stuur dan /transcribe.'
+guest_reply_to_media: 'Wil je een spraakbericht, videobericht of ondersteund audio- of videobestand omzetten in tekst? Beantwoord het dan met @voicybot.'
+error_queue: "_👮 Voicy kon niet beginnen met het omzetten van dat bericht in tekst. Probeer het later opnieuw._"
+error_donation_checkout: "_👮 Voicy kon geen donatiepagina aanmaken. Probeer het later opnieuw._"
+error_transcription_queue_full: "_👮 In deze chat wachten al te veel audioberichten om te worden omgezet in tekst. Probeer het opnieuw als de huidige berichten klaar zijn._"
+banned: 'Je bent geblokkeerd, waarschijnlijk vanwege betalingsfraude. Neem contact op met @borodutch als dit een vergissing is.'
+progress_processing: 'Omzetten in tekst...'
+progress_retrying: 'Dit kon niet worden omgezet in tekst; nieuwe poging...'
+progress_failed: 'Dit kon niet worden omgezet in tekst. Probeer het later opnieuw.'
+progress_partial: 'Omzetten in tekst...'
+progress_partial_footer: 'Voorlopige tekst; de definitieve tekst kan nog veranderen.'
+completed_empty: 'Klaar, maar er is geen tekst gevonden.'
+guest_result_truncated: 'De transcriptie is langer dan één antwoord in Guest Mode. Voeg Voicy toe aan de chat of stuur de bot een privébericht voor de volledige tekst.'
+command_start: "Voicy starten"
+command_help: "Hulp tonen"
+command_id: "Chat- en gebruikers-ID's tonen"
+command_language: "Taal van de bot wijzigen"
+command_donate: "Help spraak omzetten in tekst"
+command_files: "Audiobestanden aan- of uitzetten"
+command_silent: "Statusberichten aan- of uitzetten"
+command_lock: "Opdrachten beperken tot groepsbeheerders"
+command_transcribe_all: "Elk spraakbericht omzetten in tekst"
+command_transcribe: "Het beantwoorde bericht omzetten in tekst"
+command_privacy: "Privacybeleid openen"
+command_promos: "Knoppen voor onze andere bots: aan/uit"
+command_more: "Meer van de maker (privéchat)"
+bot_intro: "😎 Voicy zet spraak- en videoberichten om in tekst met Whisper op eigen GPU's, in privéchats en in groepen."
+bot_commands: "Stuur /files om ook audio- en videobestanden om te zetten in tekst, en /language om de taal van de bot te wijzigen."
+bot_donation: "Elke chat wordt eenmalig geactiveerd met een donatie: /donate."
+bot_source: "Open source: ${url}"
+bot_support: "Ondersteuning: ${contact}"
+bot_short_description: "Zet spraak- en videoberichten, audio- en videobestanden om in tekst met Whisper, in privéchats en groepen."

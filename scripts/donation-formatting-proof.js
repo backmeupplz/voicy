@@ -8,8 +8,9 @@ const path = require('path')
 const yaml = require('js-yaml')
 
 const { htmlI18n } = require('../dist/helpers/telegramMarkdown')
+const { uiLanguages } = require('../dist/helpers/language/uiLanguages')
 
-const locales = ['de', 'en', 'es', 'pt', 'ru', 'uk', 'tr']
+const locales = uiLanguages.map(({ code }) => code)
 const localeDir = path.join(__dirname, '..', 'locales')
 const allowedHtmlTags = new Set(['b', '/b', 'code', '/code'])
 
@@ -38,8 +39,8 @@ function render(locale, key, replacements) {
 }
 
 function assertSupportedTelegramHtml(text, locale, key) {
-  const tags = [...text.matchAll(/<\/?([A-Za-z0-9]+)>/g)].map(
-    (match) => match[0].slice(1, -1)
+  const tags = [...text.matchAll(/<\/?([A-Za-z0-9]+)>/g)].map((match) =>
+    match[0].slice(1, -1)
   )
   const unsupportedTags = tags.filter((tag) => !allowedHtmlTags.has(tag))
   assert.deepEqual(

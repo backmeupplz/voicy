@@ -9,6 +9,7 @@ const path = require('path')
 const {
   escapeTelegramMarkdownText,
 } = require('../dist/helpers/telegramMarkdown')
+const { uiLanguages } = require('../dist/helpers/language/uiLanguages')
 
 const retiredBotUsername = ['@voicy', 'legacy', 'bot'].join('_')
 const escapedRetiredBotUsername = retiredBotUsername.replace(/_/g, '\\_')
@@ -36,7 +37,7 @@ assert.equal(
   'code spans should not be rewritten by Markdown escaping'
 )
 
-for (const locale of ['de', 'en', 'es', 'pt', 'ru', 'uk', 'tr']) {
+for (const { code: locale } of uiLanguages) {
   const source = fs.readFileSync(
     path.join(__dirname, '..', 'locales', `${locale}.yaml`),
     'utf8'

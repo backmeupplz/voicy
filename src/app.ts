@@ -126,8 +126,8 @@ async function runApp() {
   })
   // Start bot
   await bot.init()
-  await configureBotCommands()
   // In the background: a rate-limited set must not hold up polling
+  void configureBotCommands(bot.api)
   void configureBotDescription((method, payload) =>
     (
       bot.api.raw as unknown as Record<

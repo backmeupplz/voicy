@@ -1,0 +1,108 @@
+files_false: "📁 Voicy ignorerar ljudfiler i den här chatten."
+files_true: "📁 Voicy gör om ljudfiler som stöds i den här chatten till text."
+help: |
+  😎 *Voicy* gör om röstmeddelanden och ljudfiler (.ogg, .flac, .wav, .mp3) till text.
+
+  Skicka ett röstmeddelande i en privat chatt eller lägg till Voicy i en grupp. I grupper kan Voicy antingen göra om varje röstmeddelande till text eller vänta tills någon svarar på ett meddelande med /transcribe.
+
+  /start — starta Voicy
+  /help — visa det här meddelandet
+  /id — visa chattens och användarens ID
+  /language — byt språk i botens gränssnitt
+  /donate — aktivera rösttranskribering för den här chatten
+  /files — slå på eller av ljudfiler
+  /silent — slå på eller av extra statusmeddelanden
+  /lock — begränsa kommandon till gruppens administratörer
+  /transcribe\_all — gör om varje röstmeddelande i den här gruppen till text
+  /transcribe — gör om röst- eller ljudmeddelandet du svarar på till text
+  /privacy — öppna integritetspolicyn
+  /promos — slå på eller av knappar för våra andra botar i den här gruppen
+  /more — mer från Voicys skapare, i en privat chatt med boten
+
+  Voicy använder nu workers för att göra om meddelanden till text. Voicy har öppen källkod: https://github.com/backmeupplz/voicy.
+error_group: "😅 Det här kommandot fungerar bara i gruppchattar."
+privacy_promos: "I grupper kan Voicy lägga till en knapp under en transkribering som leder till en annan bot av samma skapare. Boten väljs genom att orden i transkriberingen jämförs med botens ämne (till exempel att ladda ner en video). Texten jämförs bara i minnet och varken sparas eller loggas för detta, och det händer högst en gång i veckan per grupp. Gruppens administratörer kan stänga av det med /promos off."
+promos_status_on: "📣 Voicy kan lägga till en knapp för en annan bot av samma skapare under en transkribering i den här gruppen, högst en gång i veckan, när transkriberingen handlar om den botens ämne. Gruppens administratörer kan stänga av det med /promos off."
+promos_status_off: "🔕 Knappar för andra botar är avstängda i den här gruppen. Gruppens administratörer kan slå på dem igen med /promos on."
+promos_off: "🔕 Klart: Voicy lägger inte till knappar för andra botar i den här gruppen."
+promos_on: "📣 Klart: Voicy kan återigen lägga till en knapp för en annan bot av samma skapare under en transkribering, högst en gång i veckan."
+promos_admins_only: "👮 Bara gruppens administratörer kan ändra detta."
+promos_error: "😥 Voicy kunde inte spara ändringen. Försök igen senare."
+lock_true: "🔑 Voicy tar nu bara emot kommandon från gruppens administratörer."
+lock_false: "🔑 Voicy tar nu emot kommandon från alla i den här chatten."
+silent_true: "😶 Tyst läge är på. Voicy skickar bara den färdiga texten."
+silent_false: "😏 Tyst läge är av. Voicy skickar statusmeddelanden medan ljud görs om till text."
+start: |
+  👋 Hej. *Voicy* gör om röstmeddelanden och ljudfiler (.ogg, .flac, .wav, .mp3) till text.
+
+  Skicka ett röstmeddelande så gör Voicy om det till text. Använd /language för att byta språk i botens gränssnitt.
+
+  Voicy har öppen källkod: https://github.com/backmeupplz/voicy.
+language: "👋 Välj språk för botens gränssnitt."
+language_success: "👍 Voicy använder nu *${language}* för botens meddelanden i den här chatten."
+error_file_too_large: "_👮 Voicy stöder inte filer som är större än 100 MB._"
+sunsetting: |
+  *Voicy behöver en engångsdonation för att fortsätta transkribera i den här chatten.*
+
+  Donationerna täcker datorkraften som behövs för att göra om röst till text. Skicka /donate i chatten du vill aktivera.
+golden_borodutch_subscription_required: '👮 Prenumerera på @golden\_borodutch för att få upp till 50 gratis transkriberingar med Voicy, eller använd /donate för att aktivera transkribering i den här chatten.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Du har använt alla 50 gratis transkriberingar med Voicy från @golden\_borodutch. Använd /donate för att aktivera transkribering i den här chatten.'
+golden_borodutch_membership_check_failed: '👮 Voicy kunde inte bekräfta att användaren prenumererar på @golden\_borodutch. Boten måste kunna se kanalens prenumeranter; försök igen senare eller använd /donate för att aktivera den här chatten.'
+already_paid: 'Rösttranskribering är redan aktiverad i den här chatten. Tack.'
+stripe_activation_confirmed: 'Voicy är nu aktiverat i den här chatten. Tack för att du stöder privat, lokal transkribering.'
+telegram_stars_activation_confirmed: 'Voicy är nu aktiverat i den här chatten. Tack för din donation i Telegram Stars.'
+telegram_stars_invoice_title: 'Aktivering av Voicy'
+telegram_stars_invoice_description: 'Engångsdonation i Telegram Stars som aktiverar privat, lokal transkribering i den här chatten.'
+telegram_stars_invoice_label: 'Aktivering av Voicy: ${amount}'
+telegram_stars_button: 'Betala ${amount}'
+pay: |
+  Voicy gör om ljud till text med egen, lokal datorkraft. Då förblir transkriberingen privat och ditt ljud skickas inte till transkriberings-API:er från tredje part.
+
+  Lokal datorkraft kostar pengar. En engångsdonation aktiverar Voicy i den här chatten och hjälper oss att bygga ut kapaciteten.
+
+  Donationer gäller per chatt, inte per användare. Om du donerar i ett privat meddelande till Voicy aktiveras Voicy i din privata chatt. Vill du aktivera en grupp skickar du /donate i den gruppen.
+
+  Välj ett belopp i Telegram Stars nedan. Det går fortfarande att betala med Stripe: skicka <code>/donate 15.69</code> för att betala valfritt belopp, minst $6.99. Du kan också skicka tokens värda minst $6.99 till <code>borodutch.eth</code> och skicka transaktionen till @borodutch.
+pay_custom: |
+  Donera <b>${amount}</b> för att aktivera rösttranskribering i den här chatten.
+
+  Bara den här chatten aktiveras.
+pay_amount_too_low: |
+  Minsta donation är <b>${amount}</b>.
+
+  Skicka <code>/donate ${amount}</code> eller välj ett belopp med /donate.
+pay_button: 'Donera ${amount}'
+transcribe_all_true: 'Voicy *gör nu om varje röstmeddelande* i den här chatten till text.'
+transcribe_all_false: 'Voicy *ignorerar nu nya röstmeddelanden* i den här chatten om ingen svarar på dem med /transcribe.'
+reply_to_voice: 'Svara på ett röstmeddelande, ett videomeddelande eller en ljudfil som stöds och skicka sedan /transcribe.'
+guest_reply_to_media: 'Vill du göra om ett röstmeddelande, ett videomeddelande eller en ljud- eller videofil som stöds till text? Svara på det med @voicybot.'
+error_queue: "_👮 Voicy kunde inte börja göra om meddelandet till text. Försök igen senare._"
+error_donation_checkout: "_👮 Voicy kunde inte skapa en donationssida. Försök igen senare._"
+error_transcription_queue_full: "_👮 För många ljudmeddelanden i den här chatten väntar redan på att göras om till text. Försök igen när de är klara._"
+banned: 'Du är blockerad, troligen på grund av betalningsbedrägeri. Kontakta @borodutch om det är ett misstag.'
+progress_processing: 'Gör om till text...'
+progress_retrying: 'Det gick inte att göra om detta till text; försöker igen...'
+progress_failed: 'Det gick inte att göra om detta till text. Försök igen senare.'
+progress_partial: 'Gör om till text...'
+progress_partial_footer: 'Preliminär text; den slutliga texten kan fortfarande ändras.'
+completed_empty: 'Klart, men ingen text hittades.'
+guest_result_truncated: 'Transkriberingen är längre än ett svar i Guest Mode. Lägg till Voicy i chatten eller skriv direkt till boten för att få hela texten.'
+command_start: "Starta Voicy"
+command_help: "Visa hjälp"
+command_id: "Visa chattens och användarens ID"
+command_language: "Byt språk i gränssnittet"
+command_donate: "Hjälp till att göra om röst till text"
+command_files: "Slå på eller av ljudfiler"
+command_silent: "Slå på eller av statusmeddelanden"
+command_lock: "Begränsa kommandon till administratörer"
+command_transcribe_all: "Gör om varje röstmeddelande till text"
+command_transcribe: "Gör om meddelandet du svarar på till text"
+command_privacy: "Öppna integritetspolicyn"
+command_promos: "Knappar för våra andra botar: på/av"
+command_more: "Mer från skaparen (privat chatt)"
+bot_intro: "😎 Voicy gör om röstmeddelanden och videomeddelanden till text med Whisper på egna GPU:er, i privata chattar och i grupper."
+bot_commands: "Skicka /files för att göra om även ljud- och videofiler till text, och /language för att byta språk i gränssnittet."
+bot_donation: "Varje chatt aktiveras en gång med en donation: /donate."
+bot_source: "Öppen källkod: ${url}"
+bot_support: "Support: ${contact}"
+bot_short_description: "Gör om röst- och videomeddelanden, ljud- och videofiler till text med Whisper, i privata chattar och grupper."

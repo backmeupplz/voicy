@@ -21,8 +21,12 @@ const configureBotDescription =
 // One text per interface language in locales/, plus the default
 const localeLanguages = fs
   .readdirSync(path.join(__dirname, '..', 'locales'))
-  .filter((file) => file.endsWith('.yaml') && file !== 'en.yaml')
-  .map((file) => file.replace(/\.yaml$/, ''))
+  .filter(
+    // Telegram takes only two-letter codes: zh is one text for both scripts
+    (file) =>
+      file.endsWith('.yaml') && !['en.yaml', 'zh-hant.yaml'].includes(file)
+  )
+  .map((file) => file.replace(/(-hans)?\.yaml$/, ''))
   .sort()
 assert.deepEqual(
   botDescriptionTexts
@@ -107,7 +111,9 @@ async function main() {
     const wallOff = fakeTelegram({ ...fresh.current })
     const offUpdated = await configureBotDescription(wallOff.call, {})
     assert.equal(offUpdated.length, botDescriptionTexts.length)
-    assert.ok(offUpdated.every((entry) => entry.startsWith('setMyDescription(')))
+    assert.ok(
+      offUpdated.every((entry) => entry.startsWith('setMyDescription('))
+    )
     assert.ok(!wallOff.current['d:default'].includes('/donate'))
 
     // A failing language is logged and the rest still sync

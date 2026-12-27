@@ -1,0 +1,108 @@
+files_false: "📁 Voicy bu chatdagi audiofayllarni eʼtiborsiz qoldiradi."
+files_true: "📁 Voicy bu chatdagi qoʻllab-quvvatlanadigan audiofayllarni matnga aylantiradi."
+help: |
+  😎 *Voicy* ovozli xabarlar va audiofayllarni (.ogg, .flac, .wav, .mp3) matnga aylantiradi.
+
+  Shaxsiy chatga ovozli xabar yuboring yoki Voicyʼni guruhga qoʻshing. Guruhlarda Voicy har bir ovozli xabarni matnga aylantirishi yoki kimdir xabarga /transcribe buyrugʻi bilan javob berishini kutishi mumkin.
+
+  /start — Voicyʼni ishga tushirish
+  /help — shu xabarni koʻrsatish
+  /id — chat va foydalanuvchi ID raqamlarini koʻrsatish
+  /language — bot interfeysi tilini oʻzgartirish
+  /donate — bu chatda ovozni matnga aylantirishni faollashtirish
+  /files — audiofayllarni yoqish yoki oʻchirish
+  /silent — qoʻshimcha holat xabarlarini yoqish yoki oʻchirish
+  /lock — buyruqlardan foydalanishga faqat guruh administratorlari uchun ruxsat berish
+  /transcribe\_all — bu guruhdagi har bir ovozli xabarni matnga aylantirish
+  /transcribe — siz javob bergan ovozli yoki audio xabarni matnga aylantirish
+  /privacy — maxfiylik siyosatini ochish
+  /promos — bu guruhda boshqa botlarimiz tugmalarini yoqish yoki oʻchirish
+  /more — Voicy yaratuvchisining boshqa loyihalari, bot bilan shaxsiy chatda
+
+  Voicy endi xabarlarni matnga aylantirish uchun workerlardan foydalanadi. Voicy ochiq kodli: https://github.com/backmeupplz/voicy.
+error_group: "😅 Bu buyruq faqat guruh chatlarida ishlaydi."
+privacy_promos: "Guruhlarda Voicy matnga aylantirilgan xabar ostiga shu yaratuvchining boshqa botiga olib boradigan bitta tugma qoʻshishi mumkin. Bu bot matndagi soʻzlarni uning mavzusi bilan solishtirish orqali tanlanadi (masalan, video yuklab olish). Buning uchun matn faqat xotirada solishtiriladi, hech qachon saqlanmaydi va jurnalga yozilmaydi; bu har bir guruhda haftasiga koʻpi bilan bir marta boʻladi. Guruh administratorlari buni /promos off bilan oʻchirib qoʻyishi mumkin."
+promos_status_on: "📣 Matn boshqa botning mavzusiga oid boʻlsa, Voicy bu guruhda uning ostiga shu yaratuvchining oʻsha boti uchun bitta tugma qoʻshishi mumkin, haftasiga koʻpi bilan bir marta. Guruh administratorlari buni /promos off bilan oʻchirib qoʻyishi mumkin."
+promos_status_off: "🔕 Bu guruhda boshqa botlar tugmalari oʻchirilgan. Guruh administratorlari ularni /promos on bilan qayta yoqishi mumkin."
+promos_off: "🔕 Tayyor: Voicy bu guruhda boshqa botlar uchun tugma qoʻshmaydi."
+promos_on: "📣 Tayyor: Voicy matn ostiga shu yaratuvchining boshqa boti uchun yana tugma qoʻshishi mumkin, haftasiga koʻpi bilan bir marta."
+promos_admins_only: "👮 Buni faqat guruh administratorlari oʻzgartira oladi."
+promos_error: "😥 Voicy buni saqlay olmadi. Keyinroq qayta urinib koʻring."
+lock_true: "🔑 Endi Voicy buyruqlarni faqat guruh administratorlaridan qabul qiladi."
+lock_false: "🔑 Endi Voicy buyruqlarni bu chatdagi hammadan qabul qiladi."
+silent_true: "😶 Jim rejim yoqilgan. Voicy faqat tayyor matnni yuboradi."
+silent_false: "😏 Jim rejim oʻchirilgan. Voicy audioni matnga aylantirayotganda holat xabarlarini yuboradi."
+start: |
+  👋 Salom. *Voicy* ovozli xabarlar va audiofayllarni (.ogg, .flac, .wav, .mp3) matnga aylantiradi.
+
+  Ovozli xabar yuboring, Voicy uni matnga aylantiradi. Bot interfeysi tilini oʻzgartirish uchun /language buyrugʻidan foydalaning.
+
+  Voicy ochiq kodli: https://github.com/backmeupplz/voicy.
+language: "👋 Bot interfeysi tilini tanlang."
+language_success: "👍 Endi bu chatda bot xabarlari tili: *${language}*."
+error_file_too_large: "_👮 Voicy 100 MB dan katta fayllarni qoʻllab-quvvatlamaydi._"
+sunsetting: |
+  *Voicy bu chatda ishlashda davom etishi uchun bir martalik xayriya kerak.*
+
+  Xayriyalar ovozni matnga aylantirishga ketadigan hisoblash quvvati xarajatlarini qoplaydi. Faollashtirmoqchi boʻlgan chatingizda /donate yuboring.
+golden_borodutch_subscription_required: '👮 Voicyʼdan 50 martagacha bepul foydalanish uchun @golden\_borodutch kanaliga obuna boʻling yoki bu chatda matnga aylantirishni faollashtirish uchun /donate yuboring.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Siz @golden\_borodutch taqdim etgan 50 ta bepul matnga aylantirishning hammasidan foydalandingiz. Bu chatda matnga aylantirishni faollashtirish uchun /donate yuboring.'
+golden_borodutch_membership_check_failed: '👮 Voicy bu foydalanuvchining @golden\_borodutch kanaliga obunasini tasdiqlay olmadi. Bot oʻsha kanal obunachilarini koʻra olishi kerak; keyinroq urinib koʻring yoki bu chatni faollashtirish uchun /donate yuboring.'
+already_paid: 'Bu chatda ovozni matnga aylantirish allaqachon faollashtirilgan. Rahmat.'
+stripe_activation_confirmed: "Voicy endi bu chatda faollashtirildi. Maxfiy va lokal matnga aylantirishni qoʻllab-quvvatlaganingiz uchun rahmat."
+telegram_stars_activation_confirmed: 'Voicy endi bu chatda faollashtirildi. Telegram Stars xayriyangiz uchun rahmat.'
+telegram_stars_invoice_title: "Voicyʼni faollashtirish"
+telegram_stars_invoice_description: 'Bu chatda ovozni maxfiy va lokal tarzda matnga aylantirishni faollashtirish uchun bir martalik Telegram Stars xayriyasi.'
+telegram_stars_invoice_label: "Voicyʼni faollashtirish: ${amount}"
+telegram_stars_button: "${amount} toʻlash"
+pay: |
+  Voicy audioni oʻzining lokal kompyuterlarida matnga aylantiradi. Shu tufayli jarayon maxfiy qoladi va audiolaringiz uchinchi tomon APIʼlariga yuborilmaydi.
+
+  Lokal kompyuterlarni ishlatish pul talab qiladi. Bir martalik xayriya Voicyʼni bu chatda faollashtiradi va hisoblash quvvatini oshirishimizga yordam beradi.
+
+  Xayriya foydalanuvchiga emas, chatga bogʻlanadi. Voicy bilan shaxsiy yozishmada xayriya qilsangiz, Voicy shaxsiy chatingizda faollashadi. Guruhni faollashtirmoqchi boʻlsangiz, oʻsha guruhda /donate yuboring.
+
+  Quyidan Telegram Stars miqdorini tanlang. Stripe orqali toʻlash ham mumkin: istalgan summani toʻlash uchun <code>/donate 15.69</code> yuboring, eng kami $6.99. Shuningdek, <code>borodutch.eth</code> manziliga kamida $6.99 qiymatidagi token yuborib, tranzaksiyani @borodutch ga joʻnatishingiz mumkin.
+pay_custom: |
+  Bu chatda ovozni matnga aylantirishni faollashtirish uchun <b>${amount}</b> xayriya qiling.
+
+  Faqat shu chat faollashtiriladi.
+pay_amount_too_low: |
+  Eng kam xayriya miqdori: <b>${amount}</b>.
+
+  <code>/donate ${amount}</code> yuboring yoki /donate orqali miqdorni tanlang.
+pay_button: '${amount} xayriya qilish'
+transcribe_all_true: 'Endi Voicy bu chatdagi *har bir ovozli xabarni matnga aylantiradi*.'
+transcribe_all_false: "Endi Voicy bu chatdagi *yangi ovozli xabarlarni eʼtiborsiz qoldiradi*, faqat kimdir ularga /transcribe bilan javob bersa, matnga aylantiradi."
+reply_to_voice: "Ovozli xabar, video xabar yoki qoʻllab-quvvatlanadigan audiofaylga javob tariqasida /transcribe yuboring."
+guest_reply_to_media: "Ovozli xabar, video xabar yoki qoʻllab-quvvatlanadigan audio/videofaylni matnga aylantirish uchun unga @voicybot bilan javob bering."
+error_queue: "_👮 Voicy bu xabarni matnga aylantirishni boshlay olmadi. Keyinroq qayta urinib koʻring._"
+error_donation_checkout: "_👮 Voicy xayriya sahifasini yarata olmadi. Keyinroq qayta urinib koʻring._"
+error_transcription_queue_full: "_👮 Bu chatda matnga aylantirilishini kutayotgan audio xabarlar juda koʻp. Hozirgilari tugagach, qayta urinib koʻring._"
+banned: "Siz bloklangansiz, katta ehtimol bilan toʻlovdagi firibgarlik sababli. Agar bu xato boʻlsa, @borodutch ga yozing."
+progress_processing: 'Matnga aylantirilmoqda...'
+progress_retrying: "Buni matnga aylantirib boʻlmadi; qayta urinilmoqda..."
+progress_failed: "Buni matnga aylantirib boʻlmadi. Keyinroq qayta urinib koʻring."
+progress_partial: 'Matnga aylantirilmoqda...'
+progress_partial_footer: "Qoralama matn; yakuniy matn hali oʻzgarishi mumkin."
+completed_empty: 'Tayyor, lekin matn aniqlanmadi.'
+guest_result_truncated: "Matn Guest Modeʼdagi bitta javobga sigʻmadi. Toʻliq matnni olish uchun Voicyʼni chatga qoʻshing yoki unga bevosita yozing."
+command_start: "Voicyʼni ishga tushirish"
+command_help: "Yordamni koʻrsatish"
+command_id: "Chat va foydalanuvchi ID raqamlarini koʻrsatish"
+command_language: "Interfeys tilini oʻzgartirish"
+command_donate: "Ovozni matnga aylantirishga yordam berish"
+command_files: "Audiofayllarni yoqish yoki oʻchirish"
+command_silent: "Holat xabarlarini yoqish yoki oʻchirish"
+command_lock: "Buyruqlar faqat guruh administratorlari uchun"
+command_transcribe_all: "Har bir ovozli xabarni matnga aylantirish"
+command_transcribe: "Javob berilgan xabarni matnga aylantirish"
+command_privacy: "Maxfiylik siyosatini ochish"
+command_promos: "Boshqa botlarimiz tugmalari: yoqish/oʻchirish"
+command_more: "Yaratuvchining boshqa loyihalari (shaxsiy chat)"
+bot_intro: "😎 Voicy shaxsiy chat va guruhlarda ovozli va video xabarlarni oʻz GPUʼlarida Whisper yordamida matnga aylantiradi."
+bot_commands: "Audio va videofayllarni ham matnga aylantirish uchun /files, interfeys tilini oʻzgartirish uchun /language yuboring."
+bot_donation: "Har bir chat xayriya bilan bir marta faollashtiriladi: /donate."
+bot_source: "Ochiq kod: ${url}"
+bot_support: "Yordam: ${contact}"
+bot_short_description: "Ovozli va video xabarlar, audio va videofayllarni Whisper bilan matnga aylantiradi: shaxsiy chat va guruhlarda."

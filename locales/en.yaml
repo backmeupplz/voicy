@@ -87,3 +87,22 @@ progress_partial: 'Turning into text...'
 progress_partial_footer: 'Draft text; final text may still change.'
 completed_empty: 'Done, but no text was detected.'
 guest_result_truncated: 'Transcript is longer than one Guest Mode reply. Add Voicy to the chat or message it directly for the full text.'
+command_start: "Start Voicy"
+command_help: "Show help"
+command_id: "Show chat and user IDs"
+command_language: "Change the interface language"
+command_donate: "Help turn voice into text"
+command_files: "Toggle audio files"
+command_silent: "Toggle status messages"
+command_lock: "Restrict commands to group admins"
+command_transcribe_all: "Turn every voice into text"
+command_transcribe: "Turn the replied-to message into text"
+command_privacy: "Open the privacy policy"
+command_promos: "Buttons for our other bots: on or off"
+command_more: "More from the maker (private chat)"
+bot_intro: "😎 Voicy turns voice messages and video notes into text with Whisper on its own GPUs, in private chats and in groups."
+bot_commands: "Send /files to turn audio and video files into text too, and /language to change the interface language."
+bot_donation: "Each chat is activated once with a donation: /donate."
+bot_source: "Open source: ${url}"
+bot_support: "Support: ${contact}"
+bot_short_description: "Turns voice messages, video notes, audio and video files into text with Whisper, in private chats and groups."

@@ -101,7 +101,7 @@ assert.equal(
   'Ukrainian empty-result copy should clearly describe no detected text'
 )
 assert.equal(
-  localizedTranscriptionText('fr', 'completed_empty'),
+  localizedTranscriptionText('cs', 'completed_empty'),
   'Done, but no text was detected.',
   'unsupported empty-result locale should fall back to English'
 )

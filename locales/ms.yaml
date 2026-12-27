@@ -1,0 +1,108 @@
+files_false: "📁 Voicy akan mengabaikan fail audio dalam sembang ini."
+files_true: "📁 Voicy akan menukar fail audio yang disokong dalam sembang ini kepada teks."
+help: |
+  😎 *Voicy* menukar mesej suara dan fail audio (.ogg, .flac, .wav, .mp3) kepada teks.
+
+  Hantar mesej suara dalam sembang peribadi, atau tambah Voicy ke dalam kumpulan. Dalam kumpulan, Voicy boleh menukar setiap mesej suara kepada teks atau menunggu sehingga seseorang membalas mesej dengan /transcribe.
+
+  /start — mulakan Voicy
+  /help — tunjukkan mesej ini
+  /id — tunjukkan ID sembang dan pengguna
+  /language — tukar bahasa antara muka bot
+  /donate — aktifkan transkripsi suara untuk sembang ini
+  /files — hidupkan atau matikan fail audio
+  /silent — hidupkan atau matikan mesej status tambahan
+  /lock — hadkan arahan kepada pentadbir kumpulan
+  /transcribe\_all — tukar setiap mesej suara dalam kumpulan ini kepada teks
+  /transcribe — tukar mesej suara atau audio yang anda balas kepada teks
+  /privacy — buka dasar privasi
+  /promos — hidupkan atau matikan butang bot kami yang lain dalam kumpulan ini
+  /more — projek lain daripada pembuat Voicy, dalam sembang peribadi dengan bot
+
+  Voicy kini menggunakan worker untuk menukar mesej kepada teks. Voicy ialah perisian sumber terbuka: https://github.com/backmeupplz/voicy.
+error_group: "😅 Arahan ini hanya berfungsi dalam sembang kumpulan."
+privacy_promos: "Dalam kumpulan, Voicy mungkin menambah satu butang di bawah transkripsi yang menghala ke bot lain daripada pembuat yang sama. Bot itu dipilih dengan memadankan perkataan dalam transkripsi dengan topik bot (contohnya, memuat turun video). Untuk tujuan ini, teks hanya dipadankan dalam ingatan dan tidak pernah disimpan atau dilog, dan ia berlaku paling kerap sekali seminggu bagi setiap kumpulan. Pentadbir kumpulan boleh mematikannya dengan /promos off."
+promos_status_on: "📣 Voicy mungkin menambah satu butang untuk bot lain daripada pembuat yang sama di bawah transkripsi dalam kumpulan ini, paling kerap sekali seminggu, apabila transkripsi itu berkaitan dengan topik bot tersebut. Pentadbir kumpulan boleh mematikannya dengan /promos off."
+promos_status_off: "🔕 Butang untuk bot lain dimatikan dalam kumpulan ini. Pentadbir kumpulan boleh menghidupkannya semula dengan /promos on."
+promos_off: "🔕 Selesai: Voicy tidak akan menambah butang untuk bot lain dalam kumpulan ini."
+promos_on: "📣 Selesai: Voicy boleh menambah semula butang untuk bot lain daripada pembuat yang sama di bawah transkripsi, paling kerap sekali seminggu."
+promos_admins_only: "👮 Hanya pentadbir kumpulan boleh mengubah tetapan ini."
+promos_error: "😥 Voicy tidak dapat menyimpannya. Sila cuba lagi nanti."
+lock_true: "🔑 Voicy kini hanya menerima arahan daripada pentadbir kumpulan."
+lock_false: "🔑 Voicy kini menerima arahan daripada sesiapa sahaja dalam sembang ini."
+silent_true: "😶 Mod senyap dihidupkan. Voicy hanya akan menghantar teks akhir."
+silent_false: "😏 Mod senyap dimatikan. Voicy akan menghantar mesej status semasa menukar audio kepada teks."
+start: |
+  👋 Helo. *Voicy* menukar mesej suara dan fail audio (.ogg, .flac, .wav, .mp3) kepada teks.
+
+  Hantar mesej suara dan Voicy akan menukarnya kepada teks. Gunakan /language untuk menukar bahasa antara muka bot.
+
+  Voicy ialah perisian sumber terbuka: https://github.com/backmeupplz/voicy.
+language: "👋 Pilih bahasa antara muka bot."
+language_success: "👍 Voicy kini akan menggunakan *${language}* untuk mesej bot dalam sembang ini."
+error_file_too_large: "_👮 Voicy tidak menyokong fail yang melebihi 100 MB._"
+sunsetting: |
+  *Voicy memerlukan derma sekali sahaja untuk terus mentranskripsi dalam sembang ini.*
+
+  Derma menampung kos pengkomputeran untuk menukar suara kepada teks. Hantar /donate dalam sembang yang anda mahu aktifkan.
+golden_borodutch_subscription_required: '👮 Langgan @golden\_borodutch untuk menggunakan sehingga 50 transkripsi Voicy percuma, atau gunakan /donate untuk mengaktifkan transkripsi dalam sembang ini.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Anda telah menggunakan kesemua 50 transkripsi Voicy percuma daripada @golden\_borodutch. Gunakan /donate untuk mengaktifkan transkripsi dalam sembang ini.'
+golden_borodutch_membership_check_failed: '👮 Voicy tidak dapat mengesahkan bahawa pengguna ini melanggan @golden\_borodutch. Bot mesti dapat melihat pelanggan saluran itu; cuba lagi nanti atau gunakan /donate untuk mengaktifkan sembang ini.'
+already_paid: 'Transkripsi suara sudah diaktifkan untuk sembang ini. Terima kasih.'
+stripe_activation_confirmed: 'Voicy kini diaktifkan untuk sembang ini. Terima kasih kerana menyokong transkripsi peribadi pada pelayan kami sendiri.'
+telegram_stars_activation_confirmed: 'Voicy kini diaktifkan untuk sembang ini. Terima kasih atas derma Telegram Stars anda.'
+telegram_stars_invoice_title: 'Pengaktifan sembang Voicy'
+telegram_stars_invoice_description: 'Derma Telegram Stars sekali sahaja untuk mengaktifkan transkripsi peribadi pada pelayan kami sendiri untuk sembang ini.'
+telegram_stars_invoice_label: 'Pengaktifan Voicy: ${amount}'
+telegram_stars_button: 'Bayar ${amount}'
+pay: |
+  Voicy menukar audio kepada teks pada pelayan kami sendiri. Dengan cara ini transkripsi kekal peribadi dan audio anda tidak dihantar ke API transkripsi pihak ketiga.
+
+  Mengendalikan pelayan sendiri memerlukan kos. Derma sekali sahaja mengaktifkan Voicy untuk sembang ini dan membantu kami menambah kapasiti pengkomputeran.
+
+  Derma adalah untuk setiap sembang, bukan setiap pengguna. Jika anda menderma dalam mesej peribadi dengan Voicy, Voicy akan diaktifkan dalam sembang peribadi anda. Jika anda mahu mengaktifkan kumpulan, hantar /donate dalam kumpulan itu.
+
+  Pilih jumlah Telegram Stars di bawah. Pembayaran melalui Stripe juga masih tersedia: hantar <code>/donate 15.69</code> untuk membayar sebarang jumlah dengan minimum $6.99. Anda juga boleh menghantar token bernilai sekurang-kurangnya $6.99 ke <code>borodutch.eth</code> dan menghantar transaksi itu kepada @borodutch.
+pay_custom: |
+  Derma <b>${amount}</b> untuk mengaktifkan transkripsi suara dalam sembang ini.
+
+  Hanya sembang ini akan diaktifkan.
+pay_amount_too_low: |
+  Derma minimum ialah <b>${amount}</b>.
+
+  Hantar <code>/donate ${amount}</code> atau pilih jumlah dengan /donate.
+pay_button: 'Derma ${amount}'
+transcribe_all_true: 'Voicy kini akan *menukar setiap mesej suara* dalam sembang ini kepada teks.'
+transcribe_all_false: 'Voicy kini akan *mengabaikan mesej suara baharu* dalam sembang ini melainkan seseorang membalasnya dengan /transcribe.'
+reply_to_voice: 'Balas mesej suara, mesej video atau fail audio yang disokong, kemudian hantar /transcribe.'
+guest_reply_to_media: 'Untuk menukar mesej suara, mesej video atau fail audio/video yang disokong kepada teks, balas mesej itu dengan @voicybot.'
+error_queue: "_👮 Voicy tidak dapat mula menukar mesej itu kepada teks. Sila cuba lagi nanti._"
+error_donation_checkout: "_👮 Voicy tidak dapat membuat halaman derma. Sila cuba lagi nanti._"
+error_transcription_queue_full: "_👮 Sudah terlalu banyak mesej audio dalam sembang ini yang menunggu untuk ditukar kepada teks. Sila cuba lagi selepas mesej semasa selesai._"
+banned: 'Anda disekat, kemungkinan besar kerana penipuan pembayaran. Hubungi @borodutch jika ini satu kesilapan.'
+progress_processing: 'Menukar kepada teks...'
+progress_retrying: 'Tidak dapat menukarnya kepada teks; mencuba lagi...'
+progress_failed: 'Tidak dapat menukarnya kepada teks. Sila cuba lagi nanti.'
+progress_partial: 'Menukar kepada teks...'
+progress_partial_footer: 'Teks draf; teks akhir mungkin masih berubah.'
+completed_empty: 'Selesai, tetapi tiada teks dikesan.'
+guest_result_truncated: 'Transkripsi ini lebih panjang daripada satu balasan Guest Mode. Tambah Voicy ke dalam sembang atau hantar mesej terus kepada bot untuk mendapatkan teks penuh.'
+command_start: "Mulakan Voicy"
+command_help: "Tunjukkan bantuan"
+command_id: "Tunjukkan ID sembang dan pengguna"
+command_language: "Tukar bahasa antara muka"
+command_donate: "Bantu menukar suara kepada teks"
+command_files: "Hidupkan/matikan fail audio"
+command_silent: "Hidupkan/matikan mesej status"
+command_lock: "Hadkan arahan kepada pentadbir kumpulan"
+command_transcribe_all: "Tukar setiap mesej suara kepada teks"
+command_transcribe: "Tukar mesej yang dibalas kepada teks"
+command_privacy: "Buka dasar privasi"
+command_promos: "Butang bot kami yang lain: hidup/mati"
+command_more: "Projek lain pembuatnya (sembang peribadi)"
+bot_intro: "😎 Voicy menukar mesej suara dan mesej video kepada teks dengan Whisper pada GPU sendiri, dalam sembang peribadi dan kumpulan."
+bot_commands: "Hantar /files untuk menukar fail audio dan video kepada teks juga, dan /language untuk menukar bahasa antara muka."
+bot_donation: "Setiap sembang diaktifkan sekali sahaja dengan derma: /donate."
+bot_source: "Sumber terbuka: ${url}"
+bot_support: "Sokongan: ${contact}"
+bot_short_description: "Menukar mesej suara, mesej video, fail audio dan video kepada teks dengan Whisper, dalam sembang peribadi dan kumpulan."

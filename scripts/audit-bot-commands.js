@@ -9,14 +9,13 @@ const appPath = path.join(root, 'src', 'app.ts')
 const commandsPath = path.join(root, 'src', 'helpers', 'botCommands.ts')
 const localeDir = path.join(root, 'locales')
 const supportedLocaleFiles = [
-  'de.yaml',
-  'en.yaml',
-  'es.yaml',
-  'pt.yaml',
-  'ru.yaml',
-  'uk.yaml',
-  'tr.yaml',
-]
+  ...fs
+    .readFileSync(
+      path.join(root, 'src', 'helpers', 'language', 'uiLanguages.ts'),
+      'utf8'
+    )
+    .matchAll(/code: '([^']+)', name:/g),
+].map((match) => `${match[1]}.yaml`)
 
 function uniq(values) {
   return [...new Set(values)]
@@ -49,9 +48,7 @@ const appCommands = uniq(
   )
 )
 const publicCommands = uniq(
-  [...commandsText.matchAll(/command:\s*'([a-z0-9_]+)'/g)].map(
-    (match) => match[1]
-  )
+  quotedValues(commandsText.match(/publicBotCommands\s*=\s*\[([^\]]*)\]/s)[1])
 )
 const hiddenBlock = commandsText.match(/hiddenBotCommands\s*=\s*\[([^\]]*)\]/s)
 const hiddenCommands = hiddenBlock ? quotedValues(hiddenBlock[1]) : []
@@ -84,6 +81,12 @@ for (const file of supportedLocaleFiles) {
     )
   )
   const missingHelp = difference(publicCommands, helpCommands)
+  const menuTexts = publicCommands.map((command) =>
+    String(locale[`command_${command}`] || '')
+  )
+  if (menuTexts.some((text) => !text || text.length > 256)) {
+    fail(`${file} needs a command_<name> text of 1-256 characters per command`)
+  }
   const hiddenInHelp = hiddenCommands.filter((command) =>
     helpCommands.includes(command)
   )

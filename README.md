@@ -4,7 +4,7 @@
 
 This repository contains the code for one of the most popular bots I've ever built for Telegram — [@voicybot](https://t.me/voicybot). It automatically converts all the audio messages to text when added to a group chat. Please, feel free to fork, add features and create pull requests so that everybody (over 12 000 000 people) can experience the features you've built.
 
-The active bot interface is maintained in English and Russian in the `locales` folder.
+The bot interface speaks 24 languages, one file each in the `locales` folder (`en.yaml` is the reference). They're listed in `src/helpers/language/uiLanguages.ts`; `bun run audit-locales` checks them.
 
 ## List of repositories
 

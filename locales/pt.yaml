@@ -75,7 +75,7 @@ pay_button: 'Doar ${amount}'
 transcribe_all_true: 'Agora o Voicy vai *transformar todas as mensagens de voz* deste chat em texto.'
 transcribe_all_false: 'Agora o Voicy vai *ignorar novas mensagens de voz* neste chat, a menos que alguém responda a uma delas com /transcribe.'
 reply_to_voice: 'Responda a uma mensagem de voz, nota de vídeo ou arquivo de áudio compatível e envie /transcribe.'
-guest_reply_to_media: 'Responda a uma mensagem de voz, nota de vídeo ou arquivo de áudio/vídeo compatível com @voicybot para transformá-lo em texto.'
+guest_reply_to_media: 'Para transformar em texto uma mensagem de voz, nota de vídeo ou arquivo de áudio/vídeo compatível, responda com @voicybot.'
 error_queue: "_👮 O Voicy não conseguiu começar a transformar essa mensagem em texto. Tente novamente mais tarde._"
 error_donation_checkout: "_👮 O Voicy não conseguiu criar um checkout de doação. Tente novamente mais tarde._"
 error_transcription_queue_full: "_👮 Este chat já tem mensagens de áudio demais aguardando para virar texto. Tente novamente depois que as mensagens atuais terminarem._"
@@ -87,3 +87,22 @@ progress_partial: 'Transformando em texto...'
 progress_partial_footer: 'Texto preliminar; o texto final ainda pode mudar.'
 completed_empty: 'Concluído, mas nenhum texto foi detectado.'
 guest_result_truncated: 'A transcrição é maior que uma resposta do Guest Mode. Adicione o Voicy ao chat ou envie o arquivo diretamente para receber o texto completo.'
+command_start: "Iniciar o Voicy"
+command_help: "Mostrar ajuda"
+command_id: "Mostrar IDs do chat e do usuário"
+command_language: "Alterar idioma da interface"
+command_donate: "Ajudar a transcrever voz"
+command_files: "Ativar ou desativar arquivos de áudio"
+command_silent: "Ativar ou desativar status"
+command_lock: "Restringir comandos a admins do grupo"
+command_transcribe_all: "Transcrever todos os áudios"
+command_transcribe: "Transcrever a mensagem respondida"
+command_privacy: "Abrir a política de privacidade"
+command_promos: "Botões dos nossos outros bots: on/off"
+command_more: "Mais do criador (chat privado)"
+bot_intro: "😎 O Voicy transforma mensagens de voz e notas de vídeo em texto com o Whisper em GPUs próprias, em chats privados e em grupos."
+bot_commands: "Envie /files para transformar também arquivos de áudio e vídeo em texto, e /language para alterar o idioma da interface."
+bot_donation: "Cada chat é ativado uma única vez com uma doação: /donate."
+bot_source: "Código aberto: ${url}"
+bot_support: "Suporte: ${contact}"
+bot_short_description: "Transforma mensagens de voz, notas de vídeo e arquivos de áudio e vídeo em texto com Whisper, em chats e grupos."

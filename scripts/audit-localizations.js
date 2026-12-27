@@ -1,18 +1,18 @@
 const fs = require('fs')
 const path = require('path')
+const yaml = require('js-yaml')
 
 const root = path.join(__dirname, '..')
 const localeDir = path.join(root, 'locales')
 const sourceDir = path.join(root, 'src')
 const supportedLocaleFiles = [
-  'de.yaml',
-  'en.yaml',
-  'es.yaml',
-  'pt.yaml',
-  'ru.yaml',
-  'uk.yaml',
-  'tr.yaml',
-]
+  ...fs
+    .readFileSync(
+      path.join(root, 'src', 'helpers', 'language', 'uiLanguages.ts'),
+      'utf8'
+    )
+    .matchAll(/code: '([^']+)', name:/g),
+].map((match) => `${match[1]}.yaml`)
 
 function walk(dir) {
   return fs.readdirSync(dir).flatMap((entry) => {
@@ -109,6 +109,32 @@ function markdownSensitiveTokens(text) {
   ].map((match) => match[2])
 }
 
+// What a translation must carry over from en.yaml unchanged
+function fixedTokens(text) {
+  return [
+    ...text.matchAll(
+      /\$\{\w+\}|https:\/\/[\w./]+\w|<\/?\w+>|(?<![\p{L}\w<./])\/[a-z]+(?:\\?_[a-z]+)*(?: o(?:n|ff)\b| 15\.69)?|@\w+(?:\\_\w+)*|borodutch\.eth|(?<!\\)\*|\b6[.,]99\b|\b(?:50|100)\b/gu
+    ),
+  ]
+    .map((match) => match[0].replace('6,99', '6.99'))
+    .sort()
+}
+
+// In right-to-left text a leading / @ $ needs a left-to-right mark (U+200E)
+// before it, or it's drawn on the wrong side of its word
+function missingLeftToRightMarks(text) {
+  return [
+    ...text.matchAll(
+      /(?<=\S )(?:<\w+>)?(?:\/[a-z]|@[a-z]|\$\{(?:amount|contact)|\$\d)/g
+    ),
+  ].filter(({ index }) => !/<code>\/donate $/.test(text.slice(0, index))).length
+}
+
+const maxLengths = {
+  telegram_stars_invoice_title: 32,
+  telegram_stars_invoice_description: 255,
+}
+
 const files = fs
   .readdirSync(localeDir)
   .filter((file) => file.endsWith('.yaml'))
@@ -125,9 +151,7 @@ const directKeys = new Set([
     (match) => match[1]
   ),
   ...[
-    ...sourceText.matchAll(
-      /i18n\.t\(\s*[^,\n]+,\s*['"]([A-Za-z0-9_]+)['"]/g
-    ),
+    ...sourceText.matchAll(/i18n\.t\(\s*[^,\n]+,\s*['"]([A-Za-z0-9_]+)['"]/g),
   ].map((match) => match[1]),
   ...[
     ...sourceText.matchAll(/markdownI18n\([^,]+,\s*['"]([A-Za-z0-9_]+)['"]/g),
@@ -155,13 +179,27 @@ const dynamicKeys = new Set([
   'silent_false',
   'transcribe_all_true',
   'transcribe_all_false',
+  'promos_status_on',
+  'promos_status_off',
+  'promos_off',
+  'promos_on',
+  'promos_admins_only',
+  'promos_error',
   'error_transcription_queue_full',
   'golden_borodutch_subscription_required',
   'golden_borodutch_free_transcriptions_exhausted',
   'golden_borodutch_membership_check_failed',
 ])
-const usedKeys = new Set([...directKeys, ...dynamicKeys])
+const menuKeys = [
+  ...fs
+    .readFileSync(path.join(sourceDir, 'helpers', 'botCommands.ts'), 'utf8')
+    .matchAll(/'([a-z_]+)'/g),
+].map((match) => `command_${match[1]}`)
+const usedKeys = new Set([...directKeys, ...dynamicKeys, ...menuKeys])
 
+const reference = yaml.load(
+  fs.readFileSync(path.join(localeDir, 'en.yaml'), 'utf8')
+)
 let hasFailures = false
 
 console.log(`Reference keys: ${referenceKeys.size}`)
@@ -219,6 +257,38 @@ for (const file of files) {
 
   if (staleKeys.length > 0) {
     console.log(`  stale: ${staleKeys.join(', ')}`)
+  }
+
+  const messages = yaml.load(
+    fs.readFileSync(path.join(localeDir, file), 'utf8')
+  )
+  for (const [key, text] of Object.entries(messages)) {
+    const problems = []
+    const expected = fixedTokens(reference[key] || '').join(' ')
+    const actual = fixedTokens(text).join(' ')
+    if (actual !== expected) {
+      problems.push(`has "${actual}", en.yaml has "${expected}"`)
+    }
+    if (
+      file !== 'en.yaml' &&
+      text === reference[key] &&
+      !['bot_source', 'bot_support'].includes(key)
+    ) {
+      problems.push('is still the English text')
+    }
+    if (text.length > (maxLengths[key] || Infinity)) {
+      problems.push(`is over ${maxLengths[key]} characters`)
+    }
+    if (
+      ['ar.yaml', 'fa.yaml'].includes(file) &&
+      missingLeftToRightMarks(text)
+    ) {
+      problems.push('needs a U+200E before an inline / @ or $')
+    }
+    if (problems.length > 0) {
+      hasFailures = true
+      console.log(`  ${key} ${problems.join('; ')}`)
+    }
   }
 
   const unsafeMarkdownTokens = localeValueLines(path.join(localeDir, file))

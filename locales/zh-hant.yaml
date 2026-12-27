@@ -1,0 +1,108 @@
+files_false: "📁 Voicy 會忽略此聊天中的音訊檔案。"
+files_true: "📁 Voicy 會將此聊天中支援的音訊檔案轉成文字。"
+help: |
+  😎 *Voicy* 可以把語音訊息和音訊檔案（.ogg、.flac、.wav、.mp3）轉成文字。
+
+  在私人聊天中傳送語音訊息，或將 Voicy 加入群組。在群組中，Voicy 可以把每則語音訊息都轉成文字，也可以等到有人用 /transcribe 回覆某則訊息時再轉換。
+
+  /start — 啟動 Voicy
+  /help — 顯示此訊息
+  /id — 顯示聊天 ID 和使用者 ID
+  /language — 變更機器人的介面語言
+  /donate — 為此聊天啟用語音轉文字
+  /files — 開啟或關閉音訊檔案轉換
+  /silent — 開啟或關閉額外的狀態訊息
+  /lock — 僅允許群組管理員使用指令
+  /transcribe\_all — 將此群組中的每則語音訊息轉成文字
+  /transcribe — 將你回覆的語音或音訊訊息轉成文字
+  /privacy — 開啟隱私權政策
+  /promos — 在此群組中開啟或關閉我們其他機器人的按鈕
+  /more — Voicy 作者的其他作品（在與機器人的私人聊天中）
+
+  Voicy 現在使用工作節點將訊息轉成文字。Voicy 是開源專案： https://github.com/backmeupplz/voicy
+error_group: "😅 此指令僅適用於群組聊天。"
+privacy_promos: "在群組中，Voicy 可能會在轉錄結果下方加入一個按鈕，連到同一位作者的另一個機器人。選擇哪個機器人，取決於轉錄文字與該機器人主題（例如下載影片）的比對結果。比對僅在記憶體中進行，文字絕不會因此被儲存或記入日誌，而且每個群組每週最多出現一次。群組管理員可以用 /promos off 關閉此功能。"
+promos_status_on: "📣 當轉錄內容與同一位作者的另一個機器人的主題相關時，Voicy 可能會在此群組的轉錄結果下方加入該機器人的按鈕，每週最多一次。群組管理員可以用 /promos off 關閉此功能。"
+promos_status_off: "🔕 此群組已關閉其他機器人的按鈕。群組管理員可以用 /promos on 重新開啟。"
+promos_off: "🔕 完成：Voicy 不會在此群組中加入其他機器人的按鈕。"
+promos_on: "📣 完成：Voicy 可以再次在轉錄結果下方加入同一位作者其他機器人的按鈕，每週最多一次。"
+promos_admins_only: "👮 只有群組管理員可以變更此設定。"
+promos_error: "😥 Voicy 無法儲存此設定，請稍後再試。"
+lock_true: "🔑 Voicy 現在只接受群組管理員的指令。"
+lock_false: "🔑 Voicy 現在接受此聊天中任何人的指令。"
+silent_true: "😶 靜音模式已開啟。Voicy 只會傳送最終文字。"
+silent_false: "😏 靜音模式已關閉。Voicy 會在轉換音訊時傳送狀態訊息。"
+start: |
+  👋 你好。*Voicy* 可以把語音訊息和音訊檔案（.ogg、.flac、.wav、.mp3）轉成文字。
+
+  傳送一則語音訊息，Voicy 就會把它轉成文字。使用 /language 變更機器人的介面語言。
+
+  Voicy 是開源專案： https://github.com/backmeupplz/voicy
+language: "👋 請選擇機器人的介面語言。"
+language_success: "👍 Voicy 現在會在此聊天中使用 *${language}* 傳送機器人訊息。"
+error_file_too_large: "_👮 Voicy 不支援超過 100 MB 的檔案。_"
+sunsetting: |
+  *Voicy 需要一次性贊助，才能繼續在此聊天中轉錄語音。*
+
+  贊助款用於支付語音轉文字所需的運算費用。請在你想啟用的聊天中傳送 /donate 指令。
+golden_borodutch_subscription_required: '👮 訂閱 @golden\_borodutch 即可免費使用最多 50 次 Voicy 轉錄，或使用 /donate 為此聊天啟用轉錄。'
+golden_borodutch_free_transcriptions_exhausted: '👮 你已用完 @golden\_borodutch 提供的全部 50 次免費 Voicy 轉錄。請使用 /donate 為此聊天啟用轉錄。'
+golden_borodutch_membership_check_failed: '👮 Voicy 無法確認這位使用者是否訂閱了 @golden\_borodutch 頻道。機器人必須能夠查看該頻道的訂閱者；請稍後再試，或使用 /donate 啟用此聊天。'
+already_paid: '此聊天已啟用語音轉文字。謝謝。'
+stripe_activation_confirmed: 'Voicy 已在此聊天中啟用。感謝你支持在我們自有伺服器上進行的私密轉錄。'
+telegram_stars_activation_confirmed: 'Voicy 已在此聊天中啟用。感謝你用 Telegram Stars 贊助。'
+telegram_stars_invoice_title: '在此聊天中啟用 Voicy'
+telegram_stars_invoice_description: '一次性 Telegram Stars 贊助，用於為此聊天啟用在我們自有伺服器上進行的私密轉錄。'
+telegram_stars_invoice_label: '啟用 Voicy：${amount}'
+telegram_stars_button: '支付 ${amount}'
+pay: |
+  Voicy 使用自有伺服器的運算資源將音訊轉成文字。這樣可以保護轉錄內容的隱私，也不會把你的音訊傳送給第三方轉錄 API。
+
+  維持這些運算資源需要花錢。一次性贊助可以為此聊天啟用 Voicy，並協助我們增加運算能力。
+
+  贊助是以聊天為單位，而不是以使用者為單位。如果你在與 Voicy 的私人聊天中贊助，Voicy 會在你的私人聊天中啟用。如果想為群組啟用，請在該群組中傳送 /donate 指令。
+
+  請在下方選擇 Telegram Stars 的方案。你仍可透過 Stripe 付款：傳送 <code>/donate 15.69</code> 可支付任意金額，最低 $6.99。你也可以將價值不低於 $6.99 的代幣傳送到 <code>borodutch.eth</code>，並把交易資訊傳給 @borodutch。
+pay_custom: |
+  贊助 <b>${amount}</b> 即可為此聊天啟用語音轉文字。
+
+  僅會啟用此聊天。
+pay_amount_too_low: |
+  最低贊助金額為 <b>${amount}</b>。
+
+  請傳送 <code>/donate ${amount}</code>，或用 /donate 選擇方案。
+pay_button: '贊助 ${amount}'
+transcribe_all_true: 'Voicy 現在會將此聊天中的 *每則語音訊息都轉成文字*。'
+transcribe_all_false: 'Voicy 現在會 *忽略此聊天中的新語音訊息*，除非有人用 /transcribe 回覆。'
+reply_to_voice: '請用 /transcribe 回覆語音訊息、視訊訊息或支援的音訊檔案。'
+guest_reply_to_media: '用 @voicybot 回覆語音訊息、視訊訊息或支援的音訊/影片檔案，即可將其轉成文字。'
+error_queue: "_👮 Voicy 無法開始轉換該訊息，請稍後再試。_"
+error_donation_checkout: "_👮 Voicy 無法建立贊助頁面，請稍後再試。_"
+error_transcription_queue_full: "_👮 此聊天中等待轉成文字的音訊訊息過多，請等目前的訊息處理完後再試。_"
+banned: '你已被封鎖，很可能是因為付款詐欺。如有誤會，請聯絡 @borodutch。'
+progress_processing: '正在轉成文字...'
+progress_retrying: '未能轉成文字，正在重試...'
+progress_failed: '未能轉成文字，請稍後再試。'
+progress_partial: '正在轉成文字...'
+progress_partial_footer: '這是草稿，最終文字可能還會有變化。'
+completed_empty: '已完成，但未偵測到文字。'
+guest_result_truncated: '轉錄內容超出 Guest Mode 單則回覆的長度。請將 Voicy 加入聊天，或直接私訊機器人，以取得完整文字。'
+command_start: "啟動 Voicy"
+command_help: "顯示說明"
+command_id: "顯示聊天 ID 和使用者 ID"
+command_language: "變更介面語言"
+command_donate: "支持語音轉文字服務"
+command_files: "開啟或關閉音訊檔案轉換"
+command_silent: "開啟或關閉狀態訊息"
+command_lock: "僅允許群組管理員使用指令"
+command_transcribe_all: "將每則語音訊息轉成文字"
+command_transcribe: "將你回覆的訊息轉成文字"
+command_privacy: "開啟隱私權政策"
+command_promos: "開啟或關閉我們其他機器人的按鈕"
+command_more: "作者的其他作品（私人聊天）"
+bot_intro: "😎 Voicy 在自有 GPU 上使用 Whisper，把語音訊息和視訊訊息轉成文字，私人聊天和群組都能使用。"
+bot_commands: "傳送 /files 可將音訊和影片檔案也轉成文字，傳送 /language 可變更介面語言。"
+bot_donation: "每個聊天只需贊助一次即可啟用：/donate"
+bot_source: "開源： ${url}"
+bot_support: "支援：${contact}"
+bot_short_description: "使用 Whisper 將語音訊息、視訊訊息、音訊和影片檔案轉成文字，私人聊天和群組都能使用。"

@@ -1,0 +1,108 @@
+files_false: "📁 Voicy sẽ bỏ qua các tệp âm thanh trong cuộc trò chuyện này."
+files_true: "📁 Voicy sẽ chuyển các tệp âm thanh được hỗ trợ trong cuộc trò chuyện này thành văn bản."
+help: |
+  😎 *Voicy* chuyển tin nhắn thoại và tệp âm thanh (.ogg, .flac, .wav, .mp3) thành văn bản.
+
+  Hãy gửi tin nhắn thoại trong cuộc trò chuyện riêng hoặc thêm Voicy vào nhóm. Trong nhóm, Voicy có thể chuyển mọi tin nhắn thoại thành văn bản hoặc đợi đến khi có người trả lời một tin nhắn bằng /transcribe.
+
+  /start — khởi động Voicy
+  /help — hiển thị tin nhắn này
+  /id — hiển thị ID cuộc trò chuyện và người dùng
+  /language — đổi ngôn ngữ giao diện của bot
+  /donate — kích hoạt chuyển giọng nói thành văn bản cho cuộc trò chuyện này
+  /files — bật hoặc tắt tệp âm thanh
+  /silent — bật hoặc tắt các tin nhắn trạng thái bổ sung
+  /lock — chỉ cho quản trị viên nhóm dùng lệnh
+  /transcribe\_all — chuyển mọi tin nhắn thoại trong nhóm này thành văn bản
+  /transcribe — chuyển tin nhắn thoại hoặc âm thanh mà bạn trả lời thành văn bản
+  /privacy — mở chính sách quyền riêng tư
+  /promos — bật hoặc tắt nút dẫn đến các bot khác của chúng tôi trong nhóm này
+  /more — các dự án khác của tác giả Voicy, trong cuộc trò chuyện riêng với bot
+
+  Voicy hiện dùng các worker để chuyển tin nhắn thành văn bản. Voicy là mã nguồn mở: https://github.com/backmeupplz/voicy.
+error_group: "😅 Lệnh này chỉ hoạt động trong nhóm."
+privacy_promos: "Trong nhóm, Voicy có thể thêm một nút bên dưới bản chép lời, dẫn đến một bot khác của cùng tác giả. Bot đó được chọn bằng cách so khớp các từ trong bản chép lời với chủ đề của bot (ví dụ: tải video). Để làm việc này, văn bản chỉ được so khớp trong bộ nhớ, không bao giờ được lưu hay ghi vào nhật ký, và mỗi nhóm chỉ gặp nút này nhiều nhất một lần mỗi tuần. Quản trị viên nhóm có thể tắt tính năng này bằng /promos off."
+promos_status_on: "📣 Trong nhóm này, Voicy có thể thêm một nút dẫn đến bot khác của cùng tác giả bên dưới bản chép lời, nhiều nhất một lần mỗi tuần, khi bản chép lời liên quan đến chủ đề của bot đó. Quản trị viên nhóm có thể tắt tính năng này bằng /promos off."
+promos_status_off: "🔕 Nút dẫn đến các bot khác đang tắt trong nhóm này. Quản trị viên nhóm có thể bật lại bằng /promos on."
+promos_off: "🔕 Xong: Voicy sẽ không thêm nút dẫn đến các bot khác trong nhóm này."
+promos_on: "📣 Xong: Voicy lại có thể thêm nút dẫn đến một bot khác của cùng tác giả bên dưới bản chép lời, nhiều nhất một lần mỗi tuần."
+promos_admins_only: "👮 Chỉ quản trị viên nhóm mới có thể thay đổi cài đặt này."
+promos_error: "😥 Voicy không lưu được thay đổi. Vui lòng thử lại sau."
+lock_true: "🔑 Từ giờ Voicy chỉ nhận lệnh từ quản trị viên nhóm."
+lock_false: "🔑 Từ giờ Voicy nhận lệnh từ mọi người trong cuộc trò chuyện này."
+silent_true: "😶 Chế độ im lặng đang bật. Voicy sẽ chỉ gửi văn bản cuối cùng."
+silent_false: "😏 Chế độ im lặng đang tắt. Voicy sẽ gửi tin nhắn trạng thái trong lúc chuyển âm thanh thành văn bản."
+start: |
+  👋 Xin chào. *Voicy* chuyển tin nhắn thoại và tệp âm thanh (.ogg, .flac, .wav, .mp3) thành văn bản.
+
+  Hãy gửi một tin nhắn thoại và Voicy sẽ chuyển nó thành văn bản. Dùng /language để đổi ngôn ngữ giao diện của bot.
+
+  Voicy là mã nguồn mở: https://github.com/backmeupplz/voicy.
+language: "👋 Hãy chọn ngôn ngữ giao diện của bot."
+language_success: "👍 Từ giờ Voicy sẽ dùng *${language}* cho tin nhắn của bot trong cuộc trò chuyện này."
+error_file_too_large: "_👮 Voicy không hỗ trợ tệp lớn hơn 100 MB._"
+sunsetting: |
+  *Voicy cần một khoản quyên góp một lần để tiếp tục chép lời trong cuộc trò chuyện này.*
+
+  Tiền quyên góp dùng để chi trả năng lực tính toán cho việc chuyển giọng nói thành văn bản. Hãy gửi /donate trong cuộc trò chuyện bạn muốn kích hoạt.
+golden_borodutch_subscription_required: '👮 Hãy đăng ký @golden\_borodutch để dùng miễn phí tối đa 50 lần chép lời của Voicy, hoặc dùng /donate để kích hoạt tính năng chép lời cho cuộc trò chuyện này.'
+golden_borodutch_free_transcriptions_exhausted: '👮 Bạn đã dùng hết 50 lần chép lời miễn phí của Voicy từ @golden\_borodutch. Dùng /donate để kích hoạt tính năng chép lời cho cuộc trò chuyện này.'
+golden_borodutch_membership_check_failed: '👮 Voicy không xác nhận được người dùng này có đăng ký @golden\_borodutch hay không. Bot phải xem được danh sách người đăng ký của kênh đó; hãy thử lại sau hoặc dùng /donate để kích hoạt cuộc trò chuyện này.'
+already_paid: 'Tính năng chuyển giọng nói thành văn bản đã được kích hoạt cho cuộc trò chuyện này. Cảm ơn bạn.'
+stripe_activation_confirmed: 'Voicy đã được kích hoạt cho cuộc trò chuyện này. Cảm ơn bạn đã ủng hộ việc chép lời riêng tư trên máy chủ của chúng tôi.'
+telegram_stars_activation_confirmed: 'Voicy đã được kích hoạt cho cuộc trò chuyện này. Cảm ơn bạn đã quyên góp bằng Telegram Stars.'
+telegram_stars_invoice_title: 'Kích hoạt Voicy'
+telegram_stars_invoice_description: 'Quyên góp một lần bằng Telegram Stars để kích hoạt tính năng chép lời riêng tư trên máy chủ của chúng tôi cho cuộc trò chuyện này.'
+telegram_stars_invoice_label: 'Kích hoạt Voicy: ${amount}'
+telegram_stars_button: 'Trả ${amount}'
+pay: |
+  Voicy chuyển âm thanh thành văn bản trên máy chủ của riêng mình. Nhờ vậy, nội dung luôn riêng tư và âm thanh của bạn không bị gửi đến các API chép lời của bên thứ ba.
+
+  Việc vận hành máy chủ riêng tốn chi phí. Một khoản quyên góp một lần sẽ kích hoạt Voicy cho cuộc trò chuyện này và giúp chúng tôi bổ sung năng lực tính toán.
+
+  Khoản quyên góp gắn với cuộc trò chuyện, không gắn với người dùng. Nếu bạn quyên góp trong tin nhắn riêng với Voicy, Voicy sẽ được kích hoạt trong cuộc trò chuyện riêng của bạn. Nếu muốn kích hoạt cho nhóm, hãy gửi /donate trong nhóm đó.
+
+  Hãy chọn một mức Telegram Stars bên dưới. Bạn vẫn có thể thanh toán qua Stripe: gửi <code>/donate 15.69</code> để trả số tiền tùy ý, tối thiểu $6.99. Bạn cũng có thể gửi token trị giá ít nhất $6.99 đến <code>borodutch.eth</code> rồi gửi giao dịch cho @borodutch.
+pay_custom: |
+  Quyên góp <b>${amount}</b> để kích hoạt tính năng chuyển giọng nói thành văn bản cho cuộc trò chuyện này.
+
+  Chỉ cuộc trò chuyện này được kích hoạt.
+pay_amount_too_low: |
+  Mức quyên góp tối thiểu là <b>${amount}</b>.
+
+  Hãy gửi <code>/donate ${amount}</code> hoặc chọn một mức bằng /donate.
+pay_button: 'Quyên góp ${amount}'
+transcribe_all_true: 'Từ giờ Voicy sẽ *chuyển mọi tin nhắn thoại* trong cuộc trò chuyện này thành văn bản.'
+transcribe_all_false: 'Từ giờ Voicy sẽ *bỏ qua tin nhắn thoại mới* trong cuộc trò chuyện này, trừ khi có người trả lời tin nhắn đó bằng /transcribe.'
+reply_to_voice: 'Hãy trả lời một tin nhắn thoại, tin nhắn video hoặc tệp âm thanh được hỗ trợ, rồi gửi /transcribe.'
+guest_reply_to_media: 'Để chuyển tin nhắn thoại, tin nhắn video hoặc tệp âm thanh/video được hỗ trợ thành văn bản, hãy trả lời tin nhắn đó bằng @voicybot.'
+error_queue: "_👮 Voicy không thể bắt đầu chuyển tin nhắn đó thành văn bản. Vui lòng thử lại sau._"
+error_donation_checkout: "_👮 Voicy không thể tạo trang quyên góp. Vui lòng thử lại sau._"
+error_transcription_queue_full: "_👮 Cuộc trò chuyện này đã có quá nhiều tin nhắn âm thanh đang chờ chuyển thành văn bản. Vui lòng thử lại sau khi các tin nhắn hiện tại được xử lý xong._"
+banned: 'Bạn đã bị cấm, rất có thể do gian lận thanh toán. Hãy liên hệ @borodutch nếu đây là nhầm lẫn.'
+progress_processing: 'Đang chuyển thành văn bản...'
+progress_retrying: 'Không chuyển được thành văn bản; đang thử lại...'
+progress_failed: 'Không chuyển được thành văn bản. Vui lòng thử lại sau.'
+progress_partial: 'Đang chuyển thành văn bản...'
+progress_partial_footer: 'Văn bản tạm thời; văn bản cuối cùng vẫn có thể thay đổi.'
+completed_empty: 'Đã xong nhưng không phát hiện được văn bản nào.'
+guest_result_truncated: 'Bản chép lời dài hơn một câu trả lời trong Guest Mode. Hãy thêm Voicy vào cuộc trò chuyện hoặc nhắn trực tiếp cho bot để nhận toàn bộ văn bản.'
+command_start: "Khởi động Voicy"
+command_help: "Hiển thị trợ giúp"
+command_id: "Hiển thị ID cuộc trò chuyện và người dùng"
+command_language: "Đổi ngôn ngữ giao diện"
+command_donate: "Ủng hộ việc chuyển giọng nói thành văn bản"
+command_files: "Bật/tắt tệp âm thanh"
+command_silent: "Bật/tắt tin nhắn trạng thái"
+command_lock: "Chỉ cho quản trị viên nhóm dùng lệnh"
+command_transcribe_all: "Chuyển mọi tin nhắn thoại thành văn bản"
+command_transcribe: "Chuyển tin nhắn được trả lời thành văn bản"
+command_privacy: "Mở chính sách quyền riêng tư"
+command_promos: "Nút đến các bot khác của chúng tôi: bật/tắt"
+command_more: "Dự án khác của tác giả (chat riêng)"
+bot_intro: "😎 Voicy chuyển tin nhắn thoại và tin nhắn video thành văn bản bằng Whisper trên GPU của riêng mình, trong trò chuyện riêng và trong nhóm."
+bot_commands: "Gửi /files để chuyển cả tệp âm thanh và video thành văn bản, và /language để đổi ngôn ngữ giao diện."
+bot_donation: "Mỗi cuộc trò chuyện chỉ cần kích hoạt một lần bằng một khoản quyên góp: /donate."
+bot_source: "Mã nguồn mở: ${url}"
+bot_support: "Hỗ trợ: ${contact}"
+bot_short_description: "Chuyển tin nhắn thoại, tin nhắn video, tệp âm thanh và video thành văn bản bằng Whisper, cả chat riêng lẫn nhóm."

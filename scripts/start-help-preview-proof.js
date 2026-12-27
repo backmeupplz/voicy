@@ -49,7 +49,11 @@ async function provesStartDisablesWebPreviews() {
     [
       'reply',
       'en:start',
-      { disable_web_page_preview: true, parse_mode: 'Markdown' },
+      {
+        link_preview_options: { is_disabled: true },
+        parse_mode: 'Markdown',
+        reply_markup: undefined,
+      },
     ],
   ])
 }
@@ -63,7 +67,11 @@ async function provesHelpDisablesWebPreviews() {
     [
       'reply',
       'en:help',
-      { disable_web_page_preview: true, parse_mode: 'Markdown' },
+      {
+        link_preview_options: { is_disabled: true },
+        parse_mode: 'Markdown',
+        reply_markup: undefined,
+      },
     ],
   ])
 }
