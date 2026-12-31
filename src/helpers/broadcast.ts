@@ -427,11 +427,13 @@ async function send(api: Api, cfg: BroadcastConfig) {
         if (error?.code !== 11000) throw error // already drawn: kept as it was
       }
     )
-    doc = await BroadcastModel.findOneAndUpdate(
+    // its own const: assigned straight to doc, mongoose 9.13's types are too complex for tsc (TS2590)
+    const drawn = await BroadcastModel.findOneAndUpdate(
       { id: cfg.id },
       { drawnAt: new Date(), state: 'drawn' },
       { upsert: true, returnDocument: 'after' }
     )
+    doc = drawn
     await report(cfg.id, rows, 'drawn')
   }
   const admin = process.env.ADMIN_ID
